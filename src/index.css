@@ -67,7 +67,7 @@
   --mac-card-border: rgba(245, 243, 239, 0.08);
   --mac-card-border-hover: rgba(234, 128, 0, 0.45);
   --honey-yellow: #EA8000;
-  --wood-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='140' viewBox='0 0 360 140'%3E%3Cpath d='M0 14 Q90 6 180 16 T360 13 M0 34 Q110 42 220 30 T360 36 M0 58 Q85 48 175 60 T360 55 M0 82 Q130 92 240 78 T360 84 M0 108 Q95 98 190 110 T360 105 M0 128 Q120 136 245 124 T360 130' fill='none' stroke='%23210F05' stroke-width='1.9' stroke-opacity='0.36'/%3E%3Cpath d='M0 24 Q100 18 200 26 T360 22 M0 46 Q90 54 195 44 T360 48 M0 70 Q115 62 215 72 T360 68 M0 96 Q80 104 185 94 T360 98 M0 118 Q135 112 245 120 T360 116' fill='none' stroke='%23CC8B52' stroke-width='1.2' stroke-opacity='0.22'/%3E%3Cellipse cx='128' cy='72' rx='26' ry='6.5' fill='none' stroke='%23231006' stroke-width='1.5' stroke-opacity='0.32'/%3E%3Cellipse cx='128' cy='72' rx='13' ry='3.2' fill='none' stroke='%23231006' stroke-width='1.2' stroke-opacity='0.34'/%3E%3Cellipse cx='295' cy='38' rx='20' ry='5' fill='none' stroke='%23231006' stroke-width='1.4' stroke-opacity='0.26'/%3E%3C/svg%3E");
+  --wood-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='140' viewBox='0 0 360 140'%3E%3Cpath d='M0 14 Q90 6 180 16 T360 13 M0 34 Q110 42 220 30 T360 36 M0 58 Q85 48 175 60 T360 55 M0 82 Q130 92 240 78 T360 84 M0 108 Q95 98 190 110 T360 105 M0 128 Q120 136 245 124 T360 130' fill='none' stroke='%230F0602' stroke-width='2.1' stroke-opacity='0.52'/%3E%3Cpath d='M0 24 Q100 18 200 26 T360 22 M0 46 Q90 54 195 44 T360 48 M0 70 Q115 62 215 72 T360 68 M0 96 Q80 104 185 94 T360 98 M0 118 Q135 112 245 120 T360 116' fill='none' stroke='%23A86434' stroke-width='1.1' stroke-opacity='0.2'/%3E%3Cellipse cx='128' cy='72' rx='26' ry='6.5' fill='none' stroke='%230F0602' stroke-width='1.7' stroke-opacity='0.48'/%3E%3Cellipse cx='128' cy='72' rx='13' ry='3.2' fill='none' stroke='%230F0602' stroke-width='1.4' stroke-opacity='0.5'/%3E%3Cellipse cx='295' cy='38' rx='20' ry='5' fill='none' stroke='%230F0602' stroke-width='1.6' stroke-opacity='0.42'/%3E%3C/svg%3E");
 }
 
 *,
@@ -2008,15 +2008,15 @@ body {
   display: flex;
   flex-direction: column;
   padding: 20px 22px 18px;
-  background-color: #4D2B14;
+  background-color: #2A1508;
   background-image:
     var(--wood-grain-svg),
-    linear-gradient(158deg, #63381B 0%, #4A2811 55%, #381C0A 100%);
+    linear-gradient(158deg, #3D1F0D 0%, #2A1508 55%, #1C0D04 100%);
   background-size: 360px 140px, 100% 100%;
-  border: 1px solid #8A542C;
-  border-top: 1px solid #B67945;
-  border-bottom: 1px solid #261206;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 186, 0.18);
+  border: 1px solid #5E351B;
+  border-top: 1px solid #824B27;
+  border-bottom: 1px solid #140803;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 224, 186, 0.14);
   border-radius: 0;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -2025,10 +2025,10 @@ body {
   transform: translateY(-2px);
   background-image:
     var(--wood-grain-svg),
-    linear-gradient(158deg, #70401F 0%, #563015 55%, #42220D 100%);
+    linear-gradient(158deg, #492611 0%, #341A0A 55%, #231005 100%);
   background-size: 360px 140px, 100% 100%;
-  border-color: #C7854B;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 228, 194, 0.24);
+  border-color: #9A5B31;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 228, 194, 0.2);
 }
 
 .web-focus-top {
@@ -2092,15 +2092,15 @@ body {
 }
 
 .web-skill-section {
-  background-color: #4D2B14;
+  background-color: #2A1508;
   background-image:
     var(--wood-grain-svg),
-    linear-gradient(158deg, #63381B 0%, #4A2811 55%, #381C0A 100%);
+    linear-gradient(158deg, #3D1F0D 0%, #2A1508 55%, #1C0D04 100%);
   background-size: 360px 140px, 100% 100%;
-  border: 1px solid #8A542C;
-  border-top: 1px solid #B67945;
-  border-bottom: 1px solid #261206;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 186, 0.18);
+  border: 1px solid #5E351B;
+  border-top: 1px solid #824B27;
+  border-bottom: 1px solid #140803;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 224, 186, 0.14);
   border-radius: 0;
   padding: 18px 22px;
   display: flex;
@@ -2112,10 +2112,10 @@ body {
 .web-skill-section:hover {
   background-image:
     var(--wood-grain-svg),
-    linear-gradient(158deg, #70401F 0%, #563015 55%, #42220D 100%);
+    linear-gradient(158deg, #492611 0%, #341A0A 55%, #231005 100%);
   background-size: 360px 140px, 100% 100%;
-  border-color: #C7854B;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 228, 194, 0.24);
+  border-color: #9A5B31;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 228, 194, 0.2);
 }
 
 .web-skill-head {
@@ -2198,30 +2198,30 @@ body {
   display: flex;
   flex-direction: column;
   padding: 12px 20px;
-  background-color: #4D2B14;
+  background-color: #2A1508;
   background-image:
     var(--wood-grain-svg),
-    linear-gradient(158deg, #63381B 0%, #4A2811 55%, #381C0A 100%);
+    linear-gradient(158deg, #3D1F0D 0%, #2A1508 55%, #1C0D04 100%);
   background-size: 360px 140px, 100% 100%;
-  border: 1px solid #8A542C;
-  border-top: 1px solid #B67945;
-  border-bottom: 1px solid #261206;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 224, 186, 0.18);
+  border: 1px solid #5E351B;
+  border-top: 1px solid #824B27;
+  border-bottom: 1px solid #140803;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 224, 186, 0.14);
   border-radius: 0;
   transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .web-project-row:last-child {
-  border-bottom: 1px solid #261206;
+  border-bottom: 1px solid #140803;
 }
 
 .web-project-row:hover {
   background-image:
     var(--wood-grain-svg),
-    linear-gradient(158deg, #70401F 0%, #563015 55%, #42220D 100%);
+    linear-gradient(158deg, #492611 0%, #341A0A 55%, #231005 100%);
   background-size: 360px 140px, 100% 100%;
-  border-color: #C7854B;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 228, 194, 0.24);
+  border-color: #9A5B31;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 228, 194, 0.2);
 }
 
 .web-project-main {
@@ -2458,21 +2458,21 @@ body {
   transform: translate(2px, -2px);
 }
 
-/* Golden Honey-Cedar Translucent Wood Contact Form Card */
+/* Damp Amber-Mahogany Translucent Wood Contact Form Card */
 .web-contact-form-card {
-  background-color: rgba(164, 84, 22, 0.68);
+  background-color: rgba(120, 56, 14, 0.64);
   background-image:
     var(--wood-grain-svg),
-    linear-gradient(152deg, rgba(214, 114, 30, 0.72) 0%, rgba(138, 66, 15, 0.68) 100%);
+    linear-gradient(152deg, rgba(164, 78, 20, 0.68) 0%, rgba(92, 40, 8, 0.64) 100%);
   background-size: 360px 140px, 100% 100%;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid #C97D3B;
-  border-top: 1px solid #E5A462;
-  border-bottom: 1px solid #5B2B08;
+  border: 1px solid #9E5924;
+  border-top: 1px solid #C27638;
+  border-bottom: 1px solid #3B1804;
   border-radius: 0;
   padding: 24px 26px;
-  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 224, 182, 0.28);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 224, 182, 0.2);
 }
 
 .web-contact-form {
@@ -2623,15 +2623,15 @@ body {
 }
 
 .mac-body-shell .mac-card {
-  background-color: #4D2B14;
+  background-color: #2A1508;
   background-image:
     var(--wood-grain-svg),
-    linear-gradient(158deg, #63381B 0%, #4A2811 55%, #381C0A 100%);
+    linear-gradient(158deg, #3D1F0D 0%, #2A1508 55%, #1C0D04 100%);
   background-size: 360px 140px, 100% 100%;
-  border: 1px solid #8A542C;
-  border-top: 1px solid #B67945;
-  border-bottom: 1px solid #261206;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 224, 186, 0.18);
+  border: 1px solid #5E351B;
+  border-top: 1px solid #824B27;
+  border-bottom: 1px solid #140803;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 224, 186, 0.14);
   border-radius: 0;
 }
 
