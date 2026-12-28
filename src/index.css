@@ -2404,13 +2404,15 @@ body {
   transform: translate(2px, -2px);
 }
 
-/* Matte Bold Orange Contact Form Card (Pops cleanly against dark jungle canvas) */
+/* Vibrant Smoked-Glass Orange Contact Form Card (Semi-transparent & rich orange glow-free) */
 .web-contact-form-card {
-  background: linear-gradient(150deg, #F5921B 0%, #EA8000 58%, #D47000 100%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(150deg, rgba(251, 146, 36, 0.56) 0%, rgba(234, 128, 0, 0.42) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 188, 102, 0.48);
   border-radius: 22px;
   padding: 24px 26px;
-  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 178, 0.28);
 }
 
 .web-contact-form {
@@ -2433,15 +2435,15 @@ body {
 
 .web-form-label {
   font-size: 0.77rem;
-  font-weight: 700;
-  color: rgba(8, 9, 11, 0.9);
+  font-weight: 600;
+  color: #F5F3EF;
   letter-spacing: 0.015em;
 }
 
 .web-form-input {
   width: 100%;
-  background: rgba(8, 13, 11, 0.88);
-  border: 1px solid rgba(8, 9, 11, 0.2);
+  background: rgba(8, 12, 10, 0.74);
+  border: 1px solid rgba(255, 188, 102, 0.28);
   border-radius: 10px;
   padding: 10px 14px;
   font-family: var(--font-cute);
@@ -2452,12 +2454,12 @@ body {
 }
 
 .web-form-input::placeholder {
-  color: rgba(245, 243, 239, 0.45);
+  color: rgba(245, 243, 239, 0.48);
 }
 
 .web-form-input:focus {
   border-color: #F5F3EF;
-  background: #08090B;
+  background: rgba(8, 12, 10, 0.9);
 }
 
 .web-form-textarea {
@@ -2472,7 +2474,7 @@ body {
   font-size: 0.8rem;
   font-weight: 600;
   color: #FCA5A5;
-  background: rgba(8, 9, 11, 0.85);
+  background: rgba(8, 9, 11, 0.72);
   padding: 4px 10px;
   border-radius: 8px;
   margin: -2px 0 0 0;
@@ -2483,8 +2485,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #08090B;
-  color: #F5F3EF;
+  background: #F5F3EF;
+  color: #08090B;
   border: none;
   border-radius: 999px;
   padding: 12px 22px;
@@ -2497,7 +2499,7 @@ body {
 }
 
 .web-form-submit-btn:hover {
-  background: #1B1E26;
+  background: #FFB347;
   transform: translateY(-1px);
 }
 
@@ -2510,22 +2512,22 @@ body {
 }
 
 .web-success-icon {
-  color: #08090B;
+  color: #FB923C;
 }
 
 .web-success-title {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 700;
-  color: #08090B;
+  color: #F5F3EF;
   margin: 0;
 }
 
 .web-success-desc {
   font-size: 0.92rem;
   line-height: 1.58;
-  color: rgba(8, 9, 11, 0.82);
-  font-weight: 500;
+  color: rgba(245, 243, 239, 0.76);
+  font-weight: 400;
   margin: 0;
 }
 
@@ -2539,21 +2541,21 @@ body {
 
 .web-form-reset-btn {
   background: transparent;
-  border: 1.5px solid rgba(8, 9, 11, 0.35);
-  color: #08090B;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #F5F3EF;
   border-radius: 999px;
   padding: 11px 18px;
   font-family: var(--font-cute);
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .web-form-reset-btn:hover {
-  background: rgba(8, 9, 11, 0.1);
-  border-color: #08090B;
-  color: #08090B;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #FFB347;
+  color: #F5F3EF;
 }
 
 .critter-paper {
