@@ -2007,18 +2007,40 @@ body {
   display: flex;
   flex-direction: column;
   padding: 20px 22px 18px;
-  background: linear-gradient(165deg, rgba(18, 35, 27, 0.92) 0%, rgba(10, 20, 15, 0.95) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background-color: #1D120B;
+  background-image:
+    repeating-linear-gradient(
+      176deg,
+      rgba(214, 146, 86, 0.04) 0px,
+      rgba(214, 146, 86, 0.04) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(8, 4, 2, 0.24) 9px,
+      rgba(8, 4, 2, 0.24) 11px
+    ),
+    linear-gradient(160deg, rgba(44, 27, 17, 0.94) 0%, rgba(25, 15, 9, 0.97) 100%);
+  border: 1px solid rgba(214, 152, 92, 0.22);
+  border-top-color: rgba(236, 182, 124, 0.3);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 214, 170, 0.1);
   border-radius: 0;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .web-focus-col:hover {
   transform: translateY(-2px);
-  background: linear-gradient(165deg, rgba(22, 43, 33, 0.96) 0%, rgba(12, 24, 18, 0.98) 100%);
-  border-color: rgba(255, 255, 255, 0.17);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background-image:
+    repeating-linear-gradient(
+      176deg,
+      rgba(214, 146, 86, 0.055) 0px,
+      rgba(214, 146, 86, 0.055) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(8, 4, 2, 0.22) 9px,
+      rgba(8, 4, 2, 0.22) 11px
+    ),
+    linear-gradient(160deg, rgba(54, 33, 20, 0.96) 0%, rgba(30, 18, 11, 0.98) 100%);
+  border-color: rgba(234, 152, 74, 0.44);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 224, 188, 0.15);
 }
 
 .web-focus-top {
@@ -2062,11 +2084,11 @@ body {
   font-weight: 500;
   color: #FFB347;
   letter-spacing: 0.015em;
-  border-top: 1px solid rgba(255, 255, 255, 0.075);
+  border-top: 1px solid rgba(214, 152, 92, 0.16);
   padding-top: 11px;
 }
 
-/* ---------- SKILLS PAGE (Clean Spec Bento) ---------- */
+/* ---------- SKILLS PAGE (Walnut Wood Bento) ---------- */
 .web-skills-pane {
   min-height: 100%;
   flex: 1;
@@ -2082,9 +2104,21 @@ body {
 }
 
 .web-skill-section {
-  background: linear-gradient(165deg, rgba(18, 35, 27, 0.92) 0%, rgba(10, 20, 15, 0.95) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background-color: #1D120B;
+  background-image:
+    repeating-linear-gradient(
+      177deg,
+      rgba(214, 146, 86, 0.04) 0px,
+      rgba(214, 146, 86, 0.04) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(8, 4, 2, 0.24) 9px,
+      rgba(8, 4, 2, 0.24) 11px
+    ),
+    linear-gradient(160deg, rgba(44, 27, 17, 0.94) 0%, rgba(25, 15, 9, 0.97) 100%);
+  border: 1px solid rgba(214, 152, 92, 0.22);
+  border-top-color: rgba(236, 182, 124, 0.3);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 214, 170, 0.1);
   border-radius: 0;
   padding: 18px 22px;
   display: flex;
@@ -2094,9 +2128,19 @@ body {
 }
 
 .web-skill-section:hover {
-  background: linear-gradient(165deg, rgba(22, 43, 33, 0.96) 0%, rgba(12, 24, 18, 0.98) 100%);
-  border-color: rgba(255, 255, 255, 0.17);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background-image:
+    repeating-linear-gradient(
+      177deg,
+      rgba(214, 146, 86, 0.055) 0px,
+      rgba(214, 146, 86, 0.055) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(8, 4, 2, 0.22) 9px,
+      rgba(8, 4, 2, 0.22) 11px
+    ),
+    linear-gradient(160deg, rgba(54, 33, 20, 0.96) 0%, rgba(30, 18, 11, 0.98) 100%);
+  border-color: rgba(234, 152, 74, 0.44);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 224, 188, 0.15);
 }
 
 .web-skill-head {
@@ -2104,15 +2148,15 @@ body {
   align-items: center;
   gap: 10px;
   padding-bottom: 11px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+  border-bottom: 1px solid rgba(214, 152, 92, 0.16);
 }
 
 .web-skill-icon-badge {
   width: 28px;
   height: 28px;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(234, 128, 0, 0.12);
+  border: 1px solid rgba(214, 152, 92, 0.28);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2149,9 +2193,9 @@ body {
   font-family: var(--font-cute);
   font-size: 0.81rem;
   font-weight: 500;
-  color: rgba(245, 243, 239, 0.88);
-  background: rgba(255, 255, 255, 0.048);
-  border: 1px solid rgba(255, 255, 255, 0.085);
+  color: #F3ECE2;
+  background: rgba(12, 7, 4, 0.58);
+  border: 1px solid rgba(214, 152, 92, 0.2);
   padding: 6px 13px;
   border-radius: 3px;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -2159,12 +2203,12 @@ body {
 }
 
 .web-skill-chip:hover {
-  background: rgba(234, 128, 0, 0.16);
-  border-color: rgba(251, 146, 60, 0.38);
+  background: rgba(234, 128, 0, 0.2);
+  border-color: rgba(234, 128, 0, 0.52);
   color: #FFB347;
 }
 
-/* ---------- PROJECTS PAGE (Samsung / Apple Product Rows) ---------- */
+/* ---------- PROJECTS PAGE (Walnut Veneer Product Rows) ---------- */
 .web-projects-pane .web-section-header {
   margin-bottom: 12px;
 }
@@ -2179,21 +2223,43 @@ body {
   display: flex;
   flex-direction: column;
   padding: 12px 20px;
-  background: linear-gradient(165deg, rgba(18, 35, 27, 0.92) 0%, rgba(10, 20, 15, 0.95) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background-color: #1D120B;
+  background-image:
+    repeating-linear-gradient(
+      178deg,
+      rgba(214, 146, 86, 0.04) 0px,
+      rgba(214, 146, 86, 0.04) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(8, 4, 2, 0.24) 9px,
+      rgba(8, 4, 2, 0.24) 11px
+    ),
+    linear-gradient(160deg, rgba(44, 27, 17, 0.94) 0%, rgba(25, 15, 9, 0.97) 100%);
+  border: 1px solid rgba(214, 152, 92, 0.22);
+  border-top-color: rgba(236, 182, 124, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 214, 170, 0.1);
   border-radius: 0;
   transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .web-project-row:last-child {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(214, 152, 92, 0.22);
 }
 
 .web-project-row:hover {
-  background: linear-gradient(165deg, rgba(22, 43, 33, 0.96) 0%, rgba(12, 24, 18, 0.98) 100%);
-  border-color: rgba(255, 255, 255, 0.17);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background-image:
+    repeating-linear-gradient(
+      178deg,
+      rgba(214, 146, 86, 0.055) 0px,
+      rgba(214, 146, 86, 0.055) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(8, 4, 2, 0.22) 9px,
+      rgba(8, 4, 2, 0.22) 11px
+    ),
+    linear-gradient(160deg, rgba(54, 33, 20, 0.96) 0%, rgba(30, 18, 11, 0.98) 100%);
+  border-color: rgba(234, 152, 74, 0.44);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 188, 0.15);
 }
 
 .web-project-main {
@@ -2257,12 +2323,13 @@ body {
 
 .web-proj-link.repo {
   color: #F5F3EF;
-  background: rgba(255, 255, 255, 0.08);
-  border: none;
+  background: rgba(214, 152, 92, 0.14);
+  border: 1px solid rgba(214, 152, 92, 0.24);
 }
 
 .web-proj-link.repo:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(214, 152, 92, 0.26);
+  border-color: rgba(234, 152, 74, 0.5);
 }
 
 .web-proj-link.live {
@@ -2286,10 +2353,10 @@ body {
 .web-project-specs {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: rgba(245, 243, 239, 0.56);
+  color: rgba(245, 236, 224, 0.6);
   margin-top: 2px;
   padding-top: 7px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid rgba(214, 152, 92, 0.16);
   letter-spacing: 0.015em;
 }
 
@@ -2365,7 +2432,7 @@ body {
 .web-contact-socials {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 1px solid rgba(214, 152, 92, 0.18);
 }
 
 .web-social-row {
@@ -2374,7 +2441,7 @@ body {
   justify-content: space-between;
   padding: 13px 4px;
   background: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(214, 152, 92, 0.18);
   text-decoration: none;
   color: #F5F3EF;
   transition: padding-left 0.2s ease, opacity 0.2s ease;
@@ -2429,15 +2496,26 @@ body {
   transform: translate(2px, -2px);
 }
 
-/* Vibrant Smoked-Glass Orange Contact Form Card (Semi-transparent & rich orange glow-free) */
+/* Warm Amber-Cedar Translucent Contact Form Card */
 .web-contact-form-card {
-  background: linear-gradient(150deg, rgba(251, 146, 36, 0.56) 0%, rgba(234, 128, 0, 0.42) 100%);
+  background-color: rgba(180, 92, 24, 0.44);
+  background-image:
+    repeating-linear-gradient(
+      176deg,
+      rgba(255, 210, 160, 0.05) 0px,
+      rgba(255, 210, 160, 0.05) 2px,
+      transparent 2px,
+      transparent 10px,
+      rgba(36, 16, 4, 0.12) 10px,
+      rgba(36, 16, 4, 0.12) 12px
+    ),
+    linear-gradient(150deg, rgba(240, 134, 28, 0.56) 0%, rgba(168, 82, 16, 0.46) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 188, 102, 0.48);
+  border: 1px solid rgba(255, 188, 102, 0.46);
   border-radius: 0;
   padding: 24px 26px;
-  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 178, 0.28);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 224, 178, 0.26);
 }
 
 .web-contact-form {
@@ -2467,7 +2545,7 @@ body {
 
 .web-form-input {
   width: 100%;
-  background: rgba(8, 12, 10, 0.74);
+  background: rgba(14, 9, 6, 0.8);
   border: 1px solid rgba(255, 188, 102, 0.28);
   border-radius: 3px;
   padding: 10px 14px;
@@ -2588,9 +2666,21 @@ body {
 }
 
 .mac-body-shell .mac-card {
-  background: rgba(16, 30, 24, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background-color: #1D120B;
+  background-image:
+    repeating-linear-gradient(
+      177deg,
+      rgba(214, 146, 86, 0.04) 0px,
+      rgba(214, 146, 86, 0.04) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(8, 4, 2, 0.24) 9px,
+      rgba(8, 4, 2, 0.24) 11px
+    ),
+    linear-gradient(160deg, rgba(44, 27, 17, 0.94) 0%, rgba(25, 15, 9, 0.97) 100%);
+  border: 1px solid rgba(214, 152, 92, 0.22);
+  border-top-color: rgba(236, 182, 124, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 214, 170, 0.1);
   border-radius: 0;
 }
 
