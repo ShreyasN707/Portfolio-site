@@ -283,28 +283,27 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
 
               {!data.hiddenSections?.skillsCards && (
                 <div className="web-skills-grid">
-                  {(data.skillGroups || []).map((group, idx) => {
-                    const Icon = ICON_MAP[group.iconName] || Wrench;
-                    return (
-                      <div key={group.id || idx} className="web-skill-section">
-                        <div className="web-skill-head">
-                          {group.image ? (
-                            <img src={group.image} alt={group.title} className="web-skill-img" />
-                          ) : (
-                            <Icon size={17} strokeWidth={1.75} className="web-skill-icon" />
-                          )}
-                          <h2 className="web-skill-heading">{group.title}</h2>
-                        </div>
-                        <div className="web-skill-pills">
-                          {(group.items || []).map((item, i) => (
-                            <span key={i} className="web-skill-chip" onMouseEnter={playHoverTick}>
-                              {item}
-                            </span>
-                          ))}
-                        </div>
+                  {(data.skillGroups || []).map((group, idx) => (
+                    <div key={group.id || idx} className="web-skill-section">
+                      <div className="web-skill-head">
+                        {group.image ? (
+                          <img src={group.image} alt={group.title} className="web-skill-img" />
+                        ) : (
+                          <span className="web-skill-icon-badge" aria-hidden="true">
+                            <Layers size={15} strokeWidth={1.85} className="web-skill-icon" />
+                          </span>
+                        )}
+                        <h2 className="web-skill-heading">{group.title}</h2>
                       </div>
-                    );
-                  })}
+                      <div className="web-skill-pills">
+                        {(group.items || []).map((item, i) => (
+                          <span key={i} className="web-skill-chip" onMouseEnter={playHoverTick}>
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
