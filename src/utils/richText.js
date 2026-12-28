@@ -1,15 +1,15 @@
 export const PRESET_COLORS = [
   { name: 'Pure White', color: '#F5F3EF' },
   { name: 'Midnight Black', color: '#08090B' },
-  { name: 'Light Orange', color: '#FF9442' },
-  { name: 'Warm Tangerine', color: '#F28F46' },
-  { name: 'Soft Apricot', color: '#FFB87A' },
-  { name: 'Medium Orange', color: '#D86A23' },
-  { name: 'Burnt Orange', color: '#AC4611' },
-  { name: 'Deep Ember', color: '#7C2D12' },
+  { name: 'Primary Orange', color: '#EA8000' },
+  { name: 'Warm Amber', color: '#F59E0B' },
+  { name: 'Soft Apricot', color: '#FFB74D' },
+  { name: 'Deep Orange', color: '#C86D00' },
+  { name: 'Charcoal Surface', color: '#15171D' },
   { name: 'Emerald Green', color: '#22C55E' },
   { name: 'Cyber Cyan', color: '#06B6D4' },
   { name: 'Coral Rose', color: '#FB7185' },
+  { name: 'Soft Lavender', color: '#C084FC' },
   { name: 'Cool Slate', color: '#94A3B8' }
 ];
 
