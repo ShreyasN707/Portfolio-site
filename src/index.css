@@ -997,8 +997,8 @@ body {
   height: 100dvh;
   overflow: hidden !important;
   overscroll-behavior: none;
-  background: var(--ivory) !important;
-  background-color: var(--ivory) !important;
+  background: #EA8000 !important;
+  background-color: #EA8000 !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1015,9 +1015,9 @@ body {
   max-height: calc(100vh - 36px);
   max-height: calc(100dvh - 36px);
   background: var(--mac-terminal-bg);
-  border: 1px solid rgba(245, 243, 239, 0.08);
+  border: none;
   border-radius: 14px;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 8px 26px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 28px 65px rgba(8, 9, 11, 0.42), 0 10px 26px rgba(8, 9, 11, 0.28);
   display: flex;
   flex-direction: column;
   overflow: hidden;
