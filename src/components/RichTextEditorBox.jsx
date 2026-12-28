@@ -21,7 +21,7 @@ export default function RichTextEditorBox({
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showSizePicker, setShowSizePicker] = useState(false);
   const [showFontPicker, setShowFontPicker] = useState(false);
-  const [customColor, setCustomColor] = useState('#FF6B00');
+  const [customColor, setCustomColor] = useState('#FF9442');
 
   useEffect(() => {
     const handleSel = () => {
@@ -209,7 +209,7 @@ export default function RichTextEditorBox({
                   type="text"
                   className="custom-hex-input"
                   value={customColor}
-                  placeholder="#FF6B00"
+                  placeholder="#FF9442"
                   onFocus={() => getSavedSelectionRange()}
                   onMouseDown={(e) => e.stopPropagation()}
                   onChange={(e) => {
