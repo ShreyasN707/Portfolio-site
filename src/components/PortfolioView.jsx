@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { playHoverTick, playSelectClick } from '../utils/audio';
 import { getPortfolioData } from '../utils/portfolioData';
+import TerminalCritters from './TerminalCritters';
 
 function GithubIcon({ size = 17, className = '' }) {
   return (
@@ -204,8 +205,10 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
           </div>
         </div>
 
-        {/* Terminal Window Content Area */}
-        <div className="mac-content-body" ref={contentBodyRef}>
+        {/* Terminal Window Body Shell + Wandering 2D Critters */}
+        <div className="mac-body-shell">
+          <TerminalCritters />
+          <div className="mac-content-body" ref={contentBodyRef}>
           {/* ==========================================
               TAB 1: ABOUT (Clean Website Overview)
               ========================================== */}
@@ -237,7 +240,7 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                   {(data.aboutCards || []).map((card, idx) => {
                     const Icon = ICON_MAP[card.iconName] || Layers;
                     return (
-                      <div key={card.id} className="web-focus-col">
+                      <div key={card.id} className={`web-focus-col web-theme-${idx % 4}`}>
                         <div className="web-focus-top">
                           <span className="web-focus-num">0{idx + 1}</span>
                           {card.image ? (
@@ -288,7 +291,7 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                   {(data.skillGroups || []).map((group, idx) => {
                     const Icon = ICON_MAP[group.iconName] || Wrench;
                     return (
-                      <div key={group.id || idx} className="web-skill-section">
+                      <div key={group.id || idx} className={`web-skill-section web-theme-${idx % 4}`}>
                         <div className="web-skill-head">
                           <div className="web-skill-title-wrap">
                             {group.image ? (
@@ -341,7 +344,7 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                       ? proj.tech
                       : (proj.tech ? String(proj.tech).split(',').map((t) => t.trim()) : []);
                     return (
-                      <div key={proj.id} className="web-project-row">
+                      <div key={proj.id} className={`web-project-row web-theme-${idx % 4}`}>
                         <div className="web-project-index">0{idx + 1}</div>
 
                         <div className="web-project-main">
@@ -726,6 +729,7 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
               );
             })()
           )}
+          </div>
         </div>
 
         {/* Window Footer Bar */}
