@@ -67,6 +67,7 @@
   --mac-card-border: rgba(245, 243, 239, 0.08);
   --mac-card-border-hover: rgba(234, 128, 0, 0.45);
   --honey-yellow: #EA8000;
+  --wood-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='140' viewBox='0 0 360 140'%3E%3Cpath d='M0 14 Q90 6 180 16 T360 13 M0 34 Q110 42 220 30 T360 36 M0 58 Q85 48 175 60 T360 55 M0 82 Q130 92 240 78 T360 84 M0 108 Q95 98 190 110 T360 105 M0 128 Q120 136 245 124 T360 130' fill='none' stroke='%23210F05' stroke-width='1.9' stroke-opacity='0.36'/%3E%3Cpath d='M0 24 Q100 18 200 26 T360 22 M0 46 Q90 54 195 44 T360 48 M0 70 Q115 62 215 72 T360 68 M0 96 Q80 104 185 94 T360 98 M0 118 Q135 112 245 120 T360 116' fill='none' stroke='%23CC8B52' stroke-width='1.2' stroke-opacity='0.22'/%3E%3Cellipse cx='128' cy='72' rx='26' ry='6.5' fill='none' stroke='%23231006' stroke-width='1.5' stroke-opacity='0.32'/%3E%3Cellipse cx='128' cy='72' rx='13' ry='3.2' fill='none' stroke='%23231006' stroke-width='1.2' stroke-opacity='0.34'/%3E%3Cellipse cx='295' cy='38' rx='20' ry='5' fill='none' stroke='%23231006' stroke-width='1.4' stroke-opacity='0.26'/%3E%3C/svg%3E");
 }
 
 *,
@@ -2007,21 +2008,15 @@ body {
   display: flex;
   flex-direction: column;
   padding: 20px 22px 18px;
-  background-color: #1D120B;
+  background-color: #4D2B14;
   background-image:
-    repeating-linear-gradient(
-      176deg,
-      rgba(214, 146, 86, 0.04) 0px,
-      rgba(214, 146, 86, 0.04) 2px,
-      transparent 2px,
-      transparent 9px,
-      rgba(8, 4, 2, 0.24) 9px,
-      rgba(8, 4, 2, 0.24) 11px
-    ),
-    linear-gradient(160deg, rgba(44, 27, 17, 0.94) 0%, rgba(25, 15, 9, 0.97) 100%);
-  border: 1px solid rgba(214, 152, 92, 0.22);
-  border-top-color: rgba(236, 182, 124, 0.3);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 214, 170, 0.1);
+    var(--wood-grain-svg),
+    linear-gradient(158deg, #63381B 0%, #4A2811 55%, #381C0A 100%);
+  background-size: 360px 140px, 100% 100%;
+  border: 1px solid #8A542C;
+  border-top: 1px solid #B67945;
+  border-bottom: 1px solid #261206;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 186, 0.18);
   border-radius: 0;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -2029,18 +2024,11 @@ body {
 .web-focus-col:hover {
   transform: translateY(-2px);
   background-image:
-    repeating-linear-gradient(
-      176deg,
-      rgba(214, 146, 86, 0.055) 0px,
-      rgba(214, 146, 86, 0.055) 2px,
-      transparent 2px,
-      transparent 9px,
-      rgba(8, 4, 2, 0.22) 9px,
-      rgba(8, 4, 2, 0.22) 11px
-    ),
-    linear-gradient(160deg, rgba(54, 33, 20, 0.96) 0%, rgba(30, 18, 11, 0.98) 100%);
-  border-color: rgba(234, 152, 74, 0.44);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 224, 188, 0.15);
+    var(--wood-grain-svg),
+    linear-gradient(158deg, #70401F 0%, #563015 55%, #42220D 100%);
+  background-size: 360px 140px, 100% 100%;
+  border-color: #C7854B;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 228, 194, 0.24);
 }
 
 .web-focus-top {
@@ -2073,7 +2061,7 @@ body {
 .web-focus-desc {
   font-size: 0.88rem;
   line-height: 1.56;
-  color: rgba(245, 243, 239, 0.66);
+  color: rgba(249, 244, 236, 0.82);
   margin: 0 0 16px 0;
   flex: 1;
 }
@@ -2081,14 +2069,14 @@ body {
 .web-focus-specs {
   font-family: var(--font-mono);
   font-size: 0.73rem;
-  font-weight: 500;
-  color: #FFB347;
+  font-weight: 600;
+  color: #FDE68A;
   letter-spacing: 0.015em;
-  border-top: 1px solid rgba(214, 152, 92, 0.16);
+  border-top: 1px solid rgba(236, 182, 124, 0.24);
   padding-top: 11px;
 }
 
-/* ---------- SKILLS PAGE (Walnut Wood Bento) ---------- */
+/* ---------- SKILLS PAGE (Natural Teak Wood Bento) ---------- */
 .web-skills-pane {
   min-height: 100%;
   flex: 1;
@@ -2104,21 +2092,15 @@ body {
 }
 
 .web-skill-section {
-  background-color: #1D120B;
+  background-color: #4D2B14;
   background-image:
-    repeating-linear-gradient(
-      177deg,
-      rgba(214, 146, 86, 0.04) 0px,
-      rgba(214, 146, 86, 0.04) 2px,
-      transparent 2px,
-      transparent 9px,
-      rgba(8, 4, 2, 0.24) 9px,
-      rgba(8, 4, 2, 0.24) 11px
-    ),
-    linear-gradient(160deg, rgba(44, 27, 17, 0.94) 0%, rgba(25, 15, 9, 0.97) 100%);
-  border: 1px solid rgba(214, 152, 92, 0.22);
-  border-top-color: rgba(236, 182, 124, 0.3);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 214, 170, 0.1);
+    var(--wood-grain-svg),
+    linear-gradient(158deg, #63381B 0%, #4A2811 55%, #381C0A 100%);
+  background-size: 360px 140px, 100% 100%;
+  border: 1px solid #8A542C;
+  border-top: 1px solid #B67945;
+  border-bottom: 1px solid #261206;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 186, 0.18);
   border-radius: 0;
   padding: 18px 22px;
   display: flex;
@@ -2129,18 +2111,11 @@ body {
 
 .web-skill-section:hover {
   background-image:
-    repeating-linear-gradient(
-      177deg,
-      rgba(214, 146, 86, 0.055) 0px,
-      rgba(214, 146, 86, 0.055) 2px,
-      transparent 2px,
-      transparent 9px,
-      rgba(8, 4, 2, 0.22) 9px,
-      rgba(8, 4, 2, 0.22) 11px
-    ),
-    linear-gradient(160deg, rgba(54, 33, 20, 0.96) 0%, rgba(30, 18, 11, 0.98) 100%);
-  border-color: rgba(234, 152, 74, 0.44);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 224, 188, 0.15);
+    var(--wood-grain-svg),
+    linear-gradient(158deg, #70401F 0%, #563015 55%, #42220D 100%);
+  background-size: 360px 140px, 100% 100%;
+  border-color: #C7854B;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 228, 194, 0.24);
 }
 
 .web-skill-head {
@@ -2148,15 +2123,15 @@ body {
   align-items: center;
   gap: 10px;
   padding-bottom: 11px;
-  border-bottom: 1px solid rgba(214, 152, 92, 0.16);
+  border-bottom: 1px solid rgba(236, 182, 124, 0.24);
 }
 
 .web-skill-icon-badge {
   width: 28px;
   height: 28px;
   border-radius: 3px;
-  background: rgba(234, 128, 0, 0.12);
-  border: 1px solid rgba(214, 152, 92, 0.28);
+  background: rgba(24, 12, 5, 0.52);
+  border: 1px solid rgba(214, 152, 92, 0.38);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2164,7 +2139,7 @@ body {
 }
 
 .web-skill-icon {
-  color: #FB923C;
+  color: #FBBF24;
 }
 
 .web-skill-img {
@@ -2193,9 +2168,9 @@ body {
   font-family: var(--font-cute);
   font-size: 0.81rem;
   font-weight: 500;
-  color: #F3ECE2;
-  background: rgba(12, 7, 4, 0.58);
-  border: 1px solid rgba(214, 152, 92, 0.2);
+  color: #F7F1E8;
+  background: rgba(22, 11, 4, 0.56);
+  border: 1px solid rgba(214, 152, 92, 0.34);
   padding: 6px 13px;
   border-radius: 3px;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -2203,12 +2178,12 @@ body {
 }
 
 .web-skill-chip:hover {
-  background: rgba(234, 128, 0, 0.2);
-  border-color: rgba(234, 128, 0, 0.52);
-  color: #FFB347;
+  background: rgba(234, 128, 0, 0.28);
+  border-color: #FFB347;
+  color: #FDE68A;
 }
 
-/* ---------- PROJECTS PAGE (Walnut Veneer Product Rows) ---------- */
+/* ---------- PROJECTS PAGE (Natural Teak Wood Product Rows) ---------- */
 .web-projects-pane .web-section-header {
   margin-bottom: 12px;
 }
@@ -2223,43 +2198,30 @@ body {
   display: flex;
   flex-direction: column;
   padding: 12px 20px;
-  background-color: #1D120B;
+  background-color: #4D2B14;
   background-image:
-    repeating-linear-gradient(
-      178deg,
-      rgba(214, 146, 86, 0.04) 0px,
-      rgba(214, 146, 86, 0.04) 2px,
-      transparent 2px,
-      transparent 9px,
-      rgba(8, 4, 2, 0.24) 9px,
-      rgba(8, 4, 2, 0.24) 11px
-    ),
-    linear-gradient(160deg, rgba(44, 27, 17, 0.94) 0%, rgba(25, 15, 9, 0.97) 100%);
-  border: 1px solid rgba(214, 152, 92, 0.22);
-  border-top-color: rgba(236, 182, 124, 0.3);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 214, 170, 0.1);
+    var(--wood-grain-svg),
+    linear-gradient(158deg, #63381B 0%, #4A2811 55%, #381C0A 100%);
+  background-size: 360px 140px, 100% 100%;
+  border: 1px solid #8A542C;
+  border-top: 1px solid #B67945;
+  border-bottom: 1px solid #261206;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 224, 186, 0.18);
   border-radius: 0;
   transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .web-project-row:last-child {
-  border-bottom: 1px solid rgba(214, 152, 92, 0.22);
+  border-bottom: 1px solid #261206;
 }
 
 .web-project-row:hover {
   background-image:
-    repeating-linear-gradient(
-      178deg,
-      rgba(214, 146, 86, 0.055) 0px,
-      rgba(214, 146, 86, 0.055) 2px,
-      transparent 2px,
-      transparent 9px,
-      rgba(8, 4, 2, 0.22) 9px,
-      rgba(8, 4, 2, 0.22) 11px
-    ),
-    linear-gradient(160deg, rgba(54, 33, 20, 0.96) 0%, rgba(30, 18, 11, 0.98) 100%);
-  border-color: rgba(234, 152, 74, 0.44);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 188, 0.15);
+    var(--wood-grain-svg),
+    linear-gradient(158deg, #70401F 0%, #563015 55%, #42220D 100%);
+  background-size: 360px 140px, 100% 100%;
+  border-color: #C7854B;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 228, 194, 0.24);
 }
 
 .web-project-main {
@@ -2289,7 +2251,7 @@ body {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #FB923C;
+  color: #FBBF24;
 }
 
 .web-project-title {
@@ -2323,13 +2285,13 @@ body {
 
 .web-proj-link.repo {
   color: #F5F3EF;
-  background: rgba(214, 152, 92, 0.14);
-  border: 1px solid rgba(214, 152, 92, 0.24);
+  background: rgba(22, 11, 4, 0.56);
+  border: 1px solid rgba(214, 152, 92, 0.34);
 }
 
 .web-proj-link.repo:hover {
-  background: rgba(214, 152, 92, 0.26);
-  border-color: rgba(234, 152, 74, 0.5);
+  background: rgba(234, 128, 0, 0.28);
+  border-color: #FFB347;
 }
 
 .web-proj-link.live {
@@ -2345,7 +2307,7 @@ body {
 .web-project-desc {
   font-size: 0.88rem;
   line-height: 1.5;
-  color: rgba(245, 243, 239, 0.66);
+  color: rgba(249, 244, 236, 0.82);
   margin: 0;
   max-width: 780px;
 }
@@ -2353,10 +2315,10 @@ body {
 .web-project-specs {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: rgba(245, 236, 224, 0.6);
+  color: #FDE68A;
   margin-top: 2px;
   padding-top: 7px;
-  border-top: 1px solid rgba(214, 152, 92, 0.16);
+  border-top: 1px solid rgba(236, 182, 124, 0.24);
   letter-spacing: 0.015em;
 }
 
@@ -2496,26 +2458,21 @@ body {
   transform: translate(2px, -2px);
 }
 
-/* Warm Amber-Cedar Translucent Contact Form Card */
+/* Golden Honey-Cedar Translucent Wood Contact Form Card */
 .web-contact-form-card {
-  background-color: rgba(180, 92, 24, 0.44);
+  background-color: rgba(164, 84, 22, 0.68);
   background-image:
-    repeating-linear-gradient(
-      176deg,
-      rgba(255, 210, 160, 0.05) 0px,
-      rgba(255, 210, 160, 0.05) 2px,
-      transparent 2px,
-      transparent 10px,
-      rgba(36, 16, 4, 0.12) 10px,
-      rgba(36, 16, 4, 0.12) 12px
-    ),
-    linear-gradient(150deg, rgba(240, 134, 28, 0.56) 0%, rgba(168, 82, 16, 0.46) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 188, 102, 0.46);
+    var(--wood-grain-svg),
+    linear-gradient(152deg, rgba(214, 114, 30, 0.72) 0%, rgba(138, 66, 15, 0.68) 100%);
+  background-size: 360px 140px, 100% 100%;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid #C97D3B;
+  border-top: 1px solid #E5A462;
+  border-bottom: 1px solid #5B2B08;
   border-radius: 0;
   padding: 24px 26px;
-  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 224, 178, 0.26);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 224, 182, 0.28);
 }
 
 .web-contact-form {
@@ -2666,21 +2623,15 @@ body {
 }
 
 .mac-body-shell .mac-card {
-  background-color: #1D120B;
+  background-color: #4D2B14;
   background-image:
-    repeating-linear-gradient(
-      177deg,
-      rgba(214, 146, 86, 0.04) 0px,
-      rgba(214, 146, 86, 0.04) 2px,
-      transparent 2px,
-      transparent 9px,
-      rgba(8, 4, 2, 0.24) 9px,
-      rgba(8, 4, 2, 0.24) 11px
-    ),
-    linear-gradient(160deg, rgba(44, 27, 17, 0.94) 0%, rgba(25, 15, 9, 0.97) 100%);
-  border: 1px solid rgba(214, 152, 92, 0.22);
-  border-top-color: rgba(236, 182, 124, 0.3);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 214, 170, 0.1);
+    var(--wood-grain-svg),
+    linear-gradient(158deg, #63381B 0%, #4A2811 55%, #381C0A 100%);
+  background-size: 360px 140px, 100% 100%;
+  border: 1px solid #8A542C;
+  border-top: 1px solid #B67945;
+  border-bottom: 1px solid #261206;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 224, 186, 0.18);
   border-radius: 0;
 }
 
