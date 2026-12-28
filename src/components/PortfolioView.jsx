@@ -234,19 +234,18 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                 </div>
               )}
 
-              {/* Editorial Three-Column Focus Breakdown */}
+              {/* Minimal Bento Capabilities Showcase */}
               {!data.hiddenSections?.aboutCards && (
                 <div className="web-focus-grid">
-                  {(data.aboutCards || []).map((card, idx) => {
+                  {(data.aboutCards || []).map((card) => {
                     const Icon = ICON_MAP[card.iconName] || Layers;
                     return (
-                      <div key={card.id} className={`web-focus-col web-theme-${idx % 4}`}>
+                      <div key={card.id} className="web-focus-col">
                         <div className="web-focus-top">
-                          <span className="web-focus-num">0{idx + 1}</span>
                           {card.image ? (
                             <img src={card.image} alt={card.title} className="web-focus-img" />
                           ) : (
-                            <Icon size={16} className="web-focus-icon" />
+                            <Icon size={18} strokeWidth={1.75} className="web-focus-icon" />
                           )}
                         </div>
                         <h2 className="web-focus-title">{card.title}</h2>
@@ -254,12 +253,8 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                           className="web-focus-desc"
                           dangerouslySetInnerHTML={{ __html: card.desc || '' }}
                         />
-                        <div className="web-focus-stack">
-                          {(card.tags || []).map((tag, i) => (
-                            <span key={i} className="web-focus-chip">
-                              {tag}
-                            </span>
-                          ))}
+                        <div className="web-focus-specs">
+                          {(card.tags || []).join('  ·  ')}
                         </div>
                       </div>
                     );
@@ -291,19 +286,14 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                   {(data.skillGroups || []).map((group, idx) => {
                     const Icon = ICON_MAP[group.iconName] || Wrench;
                     return (
-                      <div key={group.id || idx} className={`web-skill-section web-theme-${idx % 4}`}>
+                      <div key={group.id || idx} className="web-skill-section">
                         <div className="web-skill-head">
-                          <div className="web-skill-title-wrap">
-                            {group.image ? (
-                              <img src={group.image} alt={group.title} className="web-skill-img" />
-                            ) : (
-                              <Icon size={16} className="web-skill-icon" />
-                            )}
-                            <h2 className="web-skill-heading">{group.title}</h2>
-                          </div>
-                          <span className="web-skill-count">
-                            {String((group.items || []).length).padStart(2, '0')}
-                          </span>
+                          {group.image ? (
+                            <img src={group.image} alt={group.title} className="web-skill-img" />
+                          ) : (
+                            <Icon size={17} strokeWidth={1.75} className="web-skill-icon" />
+                          )}
+                          <h2 className="web-skill-heading">{group.title}</h2>
                         </div>
                         <div className="web-skill-pills">
                           {(group.items || []).map((item, i) => (
@@ -339,19 +329,17 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
 
               {!data.hiddenSections?.projectsCards && (
                 <div className="web-projects-list">
-                  {(data.projects || []).map((proj, idx) => {
+                  {(data.projects || []).map((proj) => {
                     const techList = Array.isArray(proj.tech)
                       ? proj.tech
                       : (proj.tech ? String(proj.tech).split(',').map((t) => t.trim()) : []);
                     return (
-                      <div key={proj.id} className={`web-project-row web-theme-${idx % 4}`}>
-                        <div className="web-project-index">0{idx + 1}</div>
-
+                      <div key={proj.id} className="web-project-row">
                         <div className="web-project-main">
                           <div className="web-project-top">
-                            <div className="web-project-title-group">
+                            <div className="web-project-title-block">
+                              {proj.tag && <span className="web-project-eyebrow">{proj.tag}</span>}
                               <h2 className="web-project-title">{proj.title}</h2>
-                              {proj.tag && <span className="web-project-category">{proj.tag}</span>}
                             </div>
 
                             <div className="web-project-links">
@@ -376,7 +364,6 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                                 onMouseEnter={playHoverTick}
                                 title={`View ${proj.title} on GitHub`}
                               >
-                                <GithubIcon size={14} />
                                 <span>Source</span>
                                 <ArrowUpRight size={14} />
                               </a>
@@ -395,12 +382,8 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                           />
 
                           {techList.length > 0 && (
-                            <div className="web-project-tech-row">
-                              {techList.map((tech, tIdx) => (
-                                <span key={tIdx} className="web-proj-tech-chip">
-                                  {tech}
-                                </span>
-                              ))}
+                            <div className="web-project-specs">
+                              {techList.join('  ·  ')}
                             </div>
                           )}
                         </div>
@@ -449,9 +432,7 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                           onMouseEnter={playHoverTick}
                         >
                           <div className="web-social-left">
-                            <span className="web-social-icon-wrap">
-                              <GithubIcon size={17} />
-                            </span>
+                            <GithubIcon size={18} className="web-social-glyph" />
                             <div>
                               <span className="web-social-label">GitHub</span>
                               <span className="web-social-handle">
@@ -470,9 +451,7 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                           onMouseEnter={playHoverTick}
                         >
                           <div className="web-social-left">
-                            <span className="web-social-icon-wrap">
-                              <LinkedinIcon size={17} />
-                            </span>
+                            <LinkedinIcon size={18} className="web-social-glyph" />
                             <div>
                               <span className="web-social-label">LinkedIn</span>
                               <span className="web-social-handle">
