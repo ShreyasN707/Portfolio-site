@@ -1927,7 +1927,8 @@ body {
   font-family: var(--font-display);
   font-size: 1.88rem;
   font-weight: 700;
-  background: linear-gradient(95deg, #F5F3EF 0%, #A7F3D0 65%, #34D399 100%);
+  color: #EA8000;
+  background: linear-gradient(95deg, #FFB347 0%, #EA8000 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1988,7 +1989,8 @@ body {
 }
 
 .web-about-highlight {
-  background: linear-gradient(95deg, #6EE7B7 0%, #34D399 55%, #FBBF24 100%);
+  color: #EA8000;
+  background: linear-gradient(95deg, #FFB347 0%, #EA8000 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -2040,16 +2042,16 @@ body {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  color: #6EE7B7;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(52, 211, 153, 0.28);
+  color: #FFB347;
+  background: rgba(234, 128, 0, 0.14);
+  border: 1px solid rgba(234, 128, 0, 0.3);
   padding: 2px 8px;
   border-radius: 5px;
   letter-spacing: 0.04em;
 }
 
 .web-focus-icon {
-  color: #FBBF24;
+  color: #EA8000;
   transition: color 0.2s ease;
 }
 
@@ -2147,7 +2149,7 @@ body {
 }
 
 .web-skill-icon {
-  color: #34D399;
+  color: #EA8000;
 }
 
 .web-skill-img {
@@ -2169,9 +2171,9 @@ body {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 600;
-  color: #FDE68A;
-  background: rgba(245, 158, 11, 0.13);
-  border: 1px solid rgba(251, 191, 36, 0.25);
+  color: #FFB347;
+  background: rgba(234, 128, 0, 0.14);
+  border: 1px solid rgba(234, 128, 0, 0.3);
   padding: 2px 9px;
   border-radius: 999px;
 }
@@ -2238,9 +2240,9 @@ body {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
-  color: #6EE7B7;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(52, 211, 153, 0.28);
+  color: #FFB347;
+  background: rgba(234, 128, 0, 0.14);
+  border: 1px solid rgba(234, 128, 0, 0.3);
   padding: 3px 8px;
   border-radius: 6px;
   margin-top: 1px;
@@ -2281,9 +2283,9 @@ body {
 
 .web-project-category {
   font-size: 0.73rem;
-  color: #FDE68A;
-  background: rgba(245, 158, 11, 0.13);
-  border: 1px solid rgba(251, 191, 36, 0.26);
+  color: #FFB347;
+  background: rgba(234, 128, 0, 0.14);
+  border: 1px solid rgba(234, 128, 0, 0.28);
   padding: 2px 9px;
   border-radius: 999px;
   font-weight: 600;
@@ -2389,7 +2391,8 @@ body {
   font-family: var(--font-display);
   font-size: clamp(1.95rem, 3.1vw, 2.4rem);
   font-weight: 700;
-  background: linear-gradient(95deg, #F5F3EF 0%, #A7F3D0 70%, #34D399 100%);
+  color: #EA8000;
+  background: linear-gradient(95deg, #FFB347 0%, #EA8000 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -2494,7 +2497,7 @@ body {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #7FA392;
+  color: #FB923C;
 }
 
 .web-social-handle {
@@ -2660,6 +2663,12 @@ body {
 
 .critter-paper {
   filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
+}
+
+.mac-body-shell .mac-card {
+  background: linear-gradient(155deg, rgba(13, 33, 25, 0.86) 0%, rgba(8, 20, 15, 0.88) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  border-top: 2px solid #34D399;
 }
 
 /* ==========================================
