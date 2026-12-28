@@ -252,7 +252,11 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                           dangerouslySetInnerHTML={{ __html: card.desc || '' }}
                         />
                         <div className="web-focus-stack">
-                          {(card.tags || []).join('  ·  ')}
+                          {(card.tags || []).map((tag, i) => (
+                            <span key={i} className="web-focus-chip">
+                              {tag}
+                            </span>
+                          ))}
                         </div>
                       </div>
                     );
@@ -442,7 +446,9 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                           onMouseEnter={playHoverTick}
                         >
                           <div className="web-social-left">
-                            <GithubIcon size={17} />
+                            <span className="web-social-icon-wrap">
+                              <GithubIcon size={17} />
+                            </span>
                             <div>
                               <span className="web-social-label">GitHub</span>
                               <span className="web-social-handle">
@@ -461,7 +467,9 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                           onMouseEnter={playHoverTick}
                         >
                           <div className="web-social-left">
-                            <LinkedinIcon size={17} />
+                            <span className="web-social-icon-wrap">
+                              <LinkedinIcon size={17} />
+                            </span>
                             <div>
                               <span className="web-social-label">LinkedIn</span>
                               <span className="web-social-handle">
