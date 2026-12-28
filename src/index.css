@@ -58,9 +58,9 @@
   --theme-yellow: #08090B;
   --bg-pastel-yellow: #08090B;
   --mac-terminal-bg: #08090B;
-  --mac-titlebar-bg: #111318;
-  --mac-tabbar-bg: #0E1014;
-  --mac-footer-bg: #0E1014;
+  --mac-titlebar-bg: #22252E;
+  --mac-tabbar-bg: #171920;
+  --mac-footer-bg: #171920;
   --mac-terminal-border: transparent;
   --mac-card-bg: #14161C;
   --mac-card-hover: #1B1E26;
@@ -1029,8 +1029,8 @@ body {
 .mac-titlebar {
   position: relative;
   background: var(--mac-titlebar-bg);
-  border-bottom: 1px solid rgba(245, 243, 239, 0.06);
-  box-shadow: none;
+  border-bottom: 1px solid rgba(245, 243, 239, 0.14);
+  box-shadow: inset 0 1px 0 rgba(245, 243, 239, 0.08);
   padding: 12px 22px;
   display: flex;
   align-items: center;
@@ -1172,7 +1172,7 @@ body {
 /* Mac Tab Bar */
 .mac-tabbar {
   background: var(--mac-tabbar-bg);
-  border-bottom: 1px solid rgba(245, 243, 239, 0.06);
+  border-bottom: 1.5px solid rgba(245, 243, 239, 0.14);
   padding: 10px 22px;
   display: flex;
   align-items: center;
@@ -1765,7 +1765,7 @@ body {
 /* Window Footer Bar */
 .mac-window-footer {
   background: var(--mac-footer-bg);
-  border-top: 1px solid rgba(245, 243, 239, 0.06);
+  border-top: 1.5px solid rgba(245, 243, 239, 0.14);
   padding: 12px 22px;
   display: flex;
   align-items: center;
