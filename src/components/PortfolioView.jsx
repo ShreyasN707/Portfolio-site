@@ -1,11 +1,12 @@
 import { useState, useRef } from 'react';
 import {
   ExternalLink,
-  Mail,
   ArrowRight,
   ArrowLeft,
-  Check,
-  Copy,
+  ArrowUpRight,
+  Send,
+  MapPin,
+  CheckCircle2,
   Cpu,
   Eye,
   Layers,
@@ -52,7 +53,9 @@ const ICON_MAP = {
 export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
   const [data] = useState(() => getPortfolioData());
   const [activeTab, setActiveTab] = useState('about');
-  const [copied, setCopied] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formStatus, setFormStatus] = useState('idle');
+  const [formError, setFormError] = useState('');
   const contentBodyRef = useRef(null);
 
   const switchTab = (tabId) => {
@@ -63,11 +66,34 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
     }
   };
 
-  const copyEmail = () => {
+  const handleContactSubmit = (e) => {
+    e.preventDefault();
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      setFormError('Please fill in your name, email, and message.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setFormError('Please enter a valid email address.');
+      return;
+    }
+
+    setFormError('');
     playSelectClick();
-    navigator.clipboard.writeText(data.contact?.email || 'shreyasnaik81@gmail.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setFormStatus('sent');
+  };
+
+  const targetMailHref = () => {
+    const recipient = data.contact?.email || 'shreyasnaik81@gmail.com';
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name.trim() || 'Visitor'}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`
+    );
+    return `mailto:${recipient}?subject=${subject}&body=${body}`;
   };
 
   const deletedTabs = data.deletedTabs || [];
@@ -181,86 +207,71 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
         {/* Terminal Window Content Area */}
         <div className="mac-content-body" ref={contentBodyRef}>
           {/* ==========================================
-              TAB 1: ABOUT
+              TAB 1: ABOUT (Clean Website Overview)
               ========================================== */}
           {effectiveActiveTab === 'about' && (
-            <div className="mac-pane fade-in">
+            <div className="mac-pane fade-in web-page-pane web-about-pane">
               {!data.hiddenSections?.profileHero && (
-                <div className="about-hero-section">
-                  <h1 className="about-name-title">
-                    Hi, I'm <span className="highlight-cute" dangerouslySetInnerHTML={{ __html: data.profile?.name || 'Shreyas Naik' }} />
+                <div className="web-about-hero">
+                  <div className="web-about-kicker">
+                    <MapPin size={13} />
+                    <span>{data.profile?.location || 'Bengaluru, India'}</span>
+                  </div>
+                  <h1 className="web-about-title">
+                    Hi, I'm{' '}
+                    <span
+                      className="web-about-highlight"
+                      dangerouslySetInnerHTML={{ __html: data.profile?.name || 'Shreyas Naik' }}
+                    />
                   </h1>
                   <p
-                    className="about-description"
+                    className="web-about-bio"
                     dangerouslySetInnerHTML={{ __html: data.profile?.bio || '' }}
                   />
                 </div>
               )}
 
-              {/* Information Cards */}
+              {/* Editorial Three-Column Focus Breakdown */}
               {!data.hiddenSections?.aboutCards && (
-                <div className="about-triplet-grid">
-                  {(data.aboutCards || []).map((card) => {
+                <div className="web-focus-grid">
+                  {(data.aboutCards || []).map((card, idx) => {
                     const Icon = ICON_MAP[card.iconName] || Layers;
                     return (
-                      <div key={card.id} className="mac-card">
-                        <div className="card-header-cute">
+                      <div key={card.id} className="web-focus-col">
+                        <div className="web-focus-top">
+                          <span className="web-focus-num">0{idx + 1}</span>
                           {card.image ? (
-                            <img src={card.image} alt={card.title} className="cute-card-custom-img" />
+                            <img src={card.image} alt={card.title} className="web-focus-img" />
                           ) : (
-                            <div className="cute-icon-box">
-                              <Icon size={17} />
-                            </div>
+                            <Icon size={16} className="web-focus-icon" />
                           )}
-                          <h2 className="cute-card-title">{card.title}</h2>
                         </div>
+                        <h2 className="web-focus-title">{card.title}</h2>
                         <p
-                          className="cute-card-desc"
+                          className="web-focus-desc"
                           dangerouslySetInnerHTML={{ __html: card.desc || '' }}
                         />
-                        <div className="cute-tags-row">
-                          {(card.tags || []).map((tag, i) => (
-                            <span key={i} className="tag-pill">
-                              {tag}
-                            </span>
-                          ))}
+                        <div className="web-focus-stack">
+                          {(card.tags || []).join('  ·  ')}
                         </div>
                       </div>
                     );
                   })}
                 </div>
               )}
-
-              {/* Status Footer Pill */}
-              {!data.hiddenSections?.statusStrip && (
-                <div className="mac-status-strip">
-                  <div className="status-segment">
-                    <span className="status-label-cute">Location:</span>
-                    <span className="status-value-cute">{data.profile?.location || 'Bengaluru, India'}</span>
-                  </div>
-                  <div className="status-segment">
-                    <span className="status-label-cute">Focus:</span>
-                    <span className="status-value-cute">{data.profile?.focus || 'Computer Vision & Edge ML'}</span>
-                  </div>
-                  <div className="status-segment status-available">
-                    <span className="live-dot"></span>
-                    <span>{data.profile?.availability || 'Available for Engineering Roles'}</span>
-                  </div>
-                </div>
-              )}
             </div>
           )}
 
           {/* ==========================================
-              TAB 2: SKILLS
+              TAB 2: SKILLS (Website Tech Stack Index)
               ========================================== */}
           {effectiveActiveTab === 'skills' && (
-            <div className="mac-pane fade-in">
+            <div className="mac-pane fade-in web-page-pane web-skills-pane">
               {!data.hiddenSections?.skillsHeader && (
-                <div className="pane-intro">
-                  <h1 className="pane-heading">{data.sectionTitles?.skillsHeading || 'Technical Skills'}</h1>
+                <div className="web-section-header">
+                  <h1 className="web-section-title">{data.sectionTitles?.skillsHeading || 'Technical Skills'}</h1>
                   <p
-                    className="pane-subtitle"
+                    className="web-section-subtitle"
                     dangerouslySetInnerHTML={{
                       __html: data.sectionTitles?.skillsSubtitle || 'Technologies and tools I use to build intelligent applications.'
                     }}
@@ -269,24 +280,27 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
               )}
 
               {!data.hiddenSections?.skillsCards && (
-                <div className="skills-grid-compact">
+                <div className="web-skills-grid">
                   {(data.skillGroups || []).map((group, idx) => {
                     const Icon = ICON_MAP[group.iconName] || Wrench;
                     return (
-                      <div key={group.id || idx} className="mac-card skill-card-clean">
-                        <div className="skill-card-top">
-                          {group.image ? (
-                            <img src={group.image} alt={group.title} className="skill-card-custom-img" />
-                          ) : (
-                            <div className="cute-icon-box">
-                              <Icon size={16} />
-                            </div>
-                          )}
-                          <h2 className="skill-card-heading">{group.title}</h2>
+                      <div key={group.id || idx} className="web-skill-section">
+                        <div className="web-skill-head">
+                          <div className="web-skill-title-wrap">
+                            {group.image ? (
+                              <img src={group.image} alt={group.title} className="web-skill-img" />
+                            ) : (
+                              <Icon size={16} className="web-skill-icon" />
+                            )}
+                            <h2 className="web-skill-heading">{group.title}</h2>
+                          </div>
+                          <span className="web-skill-count">
+                            {String((group.items || []).length).padStart(2, '0')}
+                          </span>
                         </div>
-                        <div className="skill-tags-wrap">
+                        <div className="web-skill-pills">
                           {(group.items || []).map((item, i) => (
-                            <span key={i} className="skill-tag-cute" onMouseEnter={playHoverTick}>
+                            <span key={i} className="web-skill-chip" onMouseEnter={playHoverTick}>
                               {item}
                             </span>
                           ))}
@@ -300,15 +314,15 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
           )}
 
           {/* ==========================================
-              TAB 3: PROJECTS
+              TAB 3: PROJECTS (Website Case-Study Showcase)
               ========================================== */}
           {effectiveActiveTab === 'projects' && (
-            <div className="mac-pane fade-in">
+            <div className="mac-pane fade-in web-page-pane web-projects-pane">
               {!data.hiddenSections?.projectsHeader && (
-                <div className="pane-intro">
-                  <h1 className="pane-heading">{data.sectionTitles?.projectsHeading || 'Featured Projects'}</h1>
+                <div className="web-section-header">
+                  <h1 className="web-section-title">{data.sectionTitles?.projectsHeading || 'Featured Projects'}</h1>
                   <p
-                    className="pane-subtitle"
+                    className="web-section-subtitle"
                     dangerouslySetInnerHTML={{
                       __html: data.sectionTitles?.projectsSubtitle || 'Practical systems built with computer vision, edge machine learning, and web services.'
                     }}
@@ -317,203 +331,244 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
               )}
 
               {!data.hiddenSections?.projectsCards && (
-                <div className="projects-grid-compact">
-                  {(data.projects || []).map((proj) => (
-                    <div key={proj.id} className="mac-card project-card-compact">
-                      {/* Header format: [project name] | [ tech stack used ] ........... repo link */}
-                      <div className="project-header-row">
-                        <div className="project-header-info">
-                          <span className="project-name-text">{proj.title}</span>
-                          <span className="project-pipe-divider">|</span>
-                          <span className="project-tech-text">
-                            {Array.isArray(proj.tech) ? proj.tech.join(', ') : proj.tech}
-                          </span>
-                        </div>
+                <div className="web-projects-list">
+                  {(data.projects || []).map((proj, idx) => {
+                    const techList = Array.isArray(proj.tech)
+                      ? proj.tech
+                      : (proj.tech ? String(proj.tech).split(',').map((t) => t.trim()) : []);
+                    return (
+                      <div key={proj.id} className="web-project-row">
+                        <div className="web-project-index">0{idx + 1}</div>
 
-                        <a
-                          href={proj.repoLink || proj.link || '#'}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="project-repo-link"
-                          onMouseEnter={playHoverTick}
-                          title={`View ${proj.title} on GitHub`}
-                        >
-                          <GithubIcon size={14} />
-                          <span>Repository</span>
-                          <ExternalLink size={13} />
-                        </a>
+                        <div className="web-project-main">
+                          <div className="web-project-top">
+                            <div className="web-project-title-group">
+                              <h2 className="web-project-title">{proj.title}</h2>
+                              {proj.tag && <span className="web-project-category">{proj.tag}</span>}
+                            </div>
+
+                            <div className="web-project-links">
+                              {proj.liveLink && (
+                                <a
+                                  href={proj.liveLink}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="web-proj-link live"
+                                  onMouseEnter={playHoverTick}
+                                  title={`Open Live Demo for ${proj.title}`}
+                                >
+                                  <span>Live</span>
+                                  <ArrowUpRight size={14} />
+                                </a>
+                              )}
+                              <a
+                                href={proj.repoLink || proj.link || '#'}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="web-proj-link repo"
+                                onMouseEnter={playHoverTick}
+                                title={`View ${proj.title} on GitHub`}
+                              >
+                                <GithubIcon size={14} />
+                                <span>Source</span>
+                                <ArrowUpRight size={14} />
+                              </a>
+                            </div>
+                          </div>
+
+                          {proj.image && (
+                            <div className="project-banner-wrap">
+                              <img src={proj.image} alt={proj.title} className="project-banner-img" />
+                            </div>
+                          )}
+
+                          <p
+                            className="web-project-desc"
+                            dangerouslySetInnerHTML={{ __html: proj.desc || '' }}
+                          />
+
+                          {techList.length > 0 && (
+                            <div className="web-project-tech-row">
+                              {techList.map((tech, tIdx) => (
+                                <span key={tIdx} className="web-proj-tech-chip">
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       </div>
-
-                      {/* Project Preview Banner if available */}
-                      {proj.image && (
-                        <div className="project-banner-wrap">
-                          <img src={proj.image} alt={proj.title} className="project-banner-img" />
-                        </div>
-                      )}
-
-                      {/* Description of the project */}
-                      <p
-                        className="project-desc-cute"
-                        dangerouslySetInnerHTML={{ __html: proj.desc || '' }}
-                      />
-
-                      {/* Below: Live link (if present) */}
-                      {proj.liveLink && (
-                        <div className="project-live-container">
-                          <a
-                            href={proj.liveLink}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="project-live-btn"
-                            onMouseEnter={playHoverTick}
-                            title={`Open Live Demo for ${proj.title}`}
-                          >
-                            <ExternalLink size={13} />
-                            <span className="live-link-label">Live Link:</span>
-                            <span className="live-link-url">{proj.liveLink}</span>
-                          </a>
-                        </div>
-                      )}
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
           )}
 
           {/* ==========================================
-              TAB 4: CONTACT
+              TAB 4: CONTACT (Modern Website Contact + Form)
               ========================================== */}
           {effectiveActiveTab === 'contact' && (
-            <div className="mac-pane fade-in contact-website-pane">
-              <div className="contact-website-layout">
-                {(!data.hiddenSections?.contactHeader || !data.hiddenSections?.contactNote) && (
-                  <div className="contact-left-col">
-                    {!data.hiddenSections?.contactHeader && (
-                      <div className="contact-hero-block">
-                        <div className="contact-availability-pill">
-                          <span className="live-dot"></span>
-                          <span>{data.profile?.availability || 'Available for Engineering Roles'}</span>
-                        </div>
-                        <h1 className="contact-website-heading">
-                          {data.sectionTitles?.contactHeading || 'Get in Touch'}
-                        </h1>
-                        <p
-                          className="contact-website-subtitle"
-                          dangerouslySetInnerHTML={{
-                            __html: data.sectionTitles?.contactSubtitle || 'Looking for an ML engineer or want to discuss a project? I would love to hear from you.'
-                          }}
-                        />
-                      </div>
-                    )}
+            <div className="mac-pane fade-in web-page-pane web-contact-pane">
+              <div className="web-contact-layout">
+                <div className="web-contact-left">
+                  {!data.hiddenSections?.contactHeader && (
+                    <div className="web-contact-intro">
+                      <h1 className="web-contact-title">
+                        {data.sectionTitles?.contactHeading || 'Get in Touch'}
+                      </h1>
+                      <p
+                        className="web-contact-subtitle"
+                        dangerouslySetInnerHTML={{
+                          __html: data.sectionTitles?.contactSubtitle || 'Looking for an ML engineer or want to discuss a project? Send a message using the form.'
+                        }}
+                      />
+                    </div>
+                  )}
 
-                    {!data.hiddenSections?.contactNote && (
-                      <div className="contact-footer-note contact-website-note">
-                        <div className="contact-note-meta">
-                          <span className="status-label-cute">Location:</span>
-                          <span className="contact-location-val">{data.profile?.location || 'Bengaluru, India'}</span>
-                        </div>
-                        <div className="contact-note-body">
-                          <span className="status-label-cute">Note: </span>
-                          <span
-                            dangerouslySetInnerHTML={{
-                              __html: data.contact?.note || 'Always open to discuss machine learning systems, edge optimization, and interesting engineering projects.'
-                            }}
-                          />
-                        </div>
+                  <div className="web-contact-meta-block">
+                    <div className="web-contact-location">
+                      <MapPin size={15} />
+                      <span>{data.profile?.location || 'Bengaluru, India'}</span>
+                    </div>
+
+                    {!data.hiddenSections?.contactCards && (
+                      <div className="web-contact-socials">
+                        <a
+                          href={data.contact?.github || 'https://github.com/ShreyasN707'}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="web-social-row"
+                          onMouseEnter={playHoverTick}
+                        >
+                          <div className="web-social-left">
+                            <GithubIcon size={17} />
+                            <div>
+                              <span className="web-social-label">GitHub</span>
+                              <span className="web-social-handle">
+                                {(data.contact?.github || 'https://github.com/ShreyasN707').replace('https://', '')}
+                              </span>
+                            </div>
+                          </div>
+                          <ArrowUpRight size={16} className="web-social-arrow" />
+                        </a>
+
+                        <a
+                          href={data.contact?.linkedin || 'https://linkedin.com/in/shreyasnaik'}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="web-social-row"
+                          onMouseEnter={playHoverTick}
+                        >
+                          <div className="web-social-left">
+                            <LinkedinIcon size={17} />
+                            <div>
+                              <span className="web-social-label">LinkedIn</span>
+                              <span className="web-social-handle">
+                                {(data.contact?.linkedin || 'https://linkedin.com/in/shreyasnaik').replace('https://', '')}
+                              </span>
+                            </div>
+                          </div>
+                          <ArrowUpRight size={16} className="web-social-arrow" />
+                        </a>
                       </div>
                     )}
                   </div>
-                )}
+                </div>
 
                 {!data.hiddenSections?.contactCards && (
-                  <div className="contact-right-col">
-                    <div className="contact-channels-stack">
-                      {/* Email */}
-                      <a
-                        href={`mailto:${data.contact?.email || 'shreyasnaik81@gmail.com'}`}
-                        className="mac-card contact-card-clean"
-                        onMouseEnter={playHoverTick}
-                      >
-                        <div className="cute-icon-box contact-icon-lg">
-                          <Mail size={19} />
+                  <div className="web-contact-form-card">
+                    {formStatus === 'sent' ? (
+                      <div className="web-form-success">
+                        <div className="web-success-icon">
+                          <CheckCircle2 size={28} />
                         </div>
-                        <div className="contact-details">
-                          <span className="contact-type-label">Email</span>
-                          <span className="contact-main-text">{data.contact?.email || 'shreyasnaik81@gmail.com'}</span>
-                        </div>
-                        <div className="contact-action-trailing">
-                          <ArrowRight size={16} className="contact-hover-arrow" />
-                        </div>
-                      </a>
-
-                      {/* Copy Email */}
-                      <div
-                        className="mac-card contact-card-clean copy-action-card"
-                        onClick={copyEmail}
-                        onMouseEnter={playHoverTick}
-                        role="button"
-                        tabIndex={0}
-                        title="Click to copy email address"
-                      >
-                        <div className={`cute-icon-box contact-icon-lg ${copied ? 'copied-box' : ''}`}>
-                          {copied ? <Check size={19} className="check-mark-icon" /> : <Copy size={19} />}
-                        </div>
-                        <div className="contact-details">
-                          <span className="contact-type-label">Quick Copy</span>
-                          <span className="contact-main-text">{copied ? 'Copied to clipboard!' : 'Copy email address'}</span>
-                        </div>
-                        <div className="contact-action-trailing">
-                          <span className={`contact-copy-chip ${copied ? 'copied' : ''}`}>
-                            {copied ? 'Copied' : 'Copy'}
-                          </span>
+                        <h3 className="web-success-title">Thanks, {formData.name.trim()}!</h3>
+                        <p className="web-success-desc">
+                          Your message is ready to send. Open it directly in your mail app or send another note.
+                        </p>
+                        <div className="web-success-actions">
+                          <a
+                            href={targetMailHref()}
+                            className="web-form-submit-btn"
+                            onMouseEnter={playHoverTick}
+                          >
+                            <span>Open in Mail App</span>
+                            <ArrowUpRight size={16} />
+                          </a>
+                          <button
+                            type="button"
+                            className="web-form-reset-btn"
+                            onClick={() => {
+                              playSelectClick();
+                              setFormData({ name: '', email: '', message: '' });
+                              setFormStatus('idle');
+                            }}
+                          >
+                            Send another
+                          </button>
                         </div>
                       </div>
+                    ) : (
+                      <form className="web-contact-form" onSubmit={handleContactSubmit} noValidate>
+                        <div className="web-form-row-2">
+                          <div className="web-form-field">
+                            <label htmlFor="contact-name" className="web-form-label">Name</label>
+                            <input
+                              id="contact-name"
+                              type="text"
+                              className="web-form-input"
+                              placeholder="Your name"
+                              value={formData.name}
+                              onChange={(e) => {
+                                setFormData((prev) => ({ ...prev, name: e.target.value }));
+                                if (formError) setFormError('');
+                              }}
+                            />
+                          </div>
+                          <div className="web-form-field">
+                            <label htmlFor="contact-email" className="web-form-label">Email</label>
+                            <input
+                              id="contact-email"
+                              type="email"
+                              className="web-form-input"
+                              placeholder="you@example.com"
+                              value={formData.email}
+                              onChange={(e) => {
+                                setFormData((prev) => ({ ...prev, email: e.target.value }));
+                                if (formError) setFormError('');
+                              }}
+                            />
+                          </div>
+                        </div>
 
-                      {/* GitHub */}
-                      <a
-                        href={data.contact?.github || "https://github.com/ShreyasN707"}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mac-card contact-card-clean"
-                        onMouseEnter={playHoverTick}
-                      >
-                        <div className="cute-icon-box contact-icon-lg">
-                          <GithubIcon size={19} />
+                        <div className="web-form-field">
+                          <label htmlFor="contact-message" className="web-form-label">Message</label>
+                          <textarea
+                            id="contact-message"
+                            rows={4}
+                            className="web-form-input web-form-textarea"
+                            placeholder="Tell me about your project or what you'd like to discuss..."
+                            value={formData.message}
+                            onChange={(e) => {
+                              setFormData((prev) => ({ ...prev, message: e.target.value }));
+                              if (formError) setFormError('');
+                            }}
+                          />
                         </div>
-                        <div className="contact-details">
-                          <span className="contact-type-label">GitHub</span>
-                          <span className="contact-main-text">
-                            {(data.contact?.github || 'https://github.com/ShreyasN707').replace('https://', '')}
-                          </span>
-                        </div>
-                        <div className="contact-action-trailing">
-                          <ExternalLink size={16} className="contact-hover-arrow" />
-                        </div>
-                      </a>
 
-                      {/* LinkedIn */}
-                      <a
-                        href={data.contact?.linkedin || "https://linkedin.com/in/shreyasnaik"}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mac-card contact-card-clean"
-                        onMouseEnter={playHoverTick}
-                      >
-                        <div className="cute-icon-box contact-icon-lg">
-                          <LinkedinIcon size={19} />
-                        </div>
-                        <div className="contact-details">
-                          <span className="contact-type-label">LinkedIn</span>
-                          <span className="contact-main-text">
-                            {(data.contact?.linkedin || 'https://linkedin.com/in/shreyasnaik').replace('https://', '')}
-                          </span>
-                        </div>
-                        <div className="contact-action-trailing">
-                          <ExternalLink size={16} className="contact-hover-arrow" />
-                        </div>
-                      </a>
-                    </div>
+                        {formError && <p className="web-form-error">{formError}</p>}
+
+                        <button
+                          type="submit"
+                          className="web-form-submit-btn"
+                          onMouseEnter={playHoverTick}
+                        >
+                          <Send size={15} />
+                          <span>Send Message</span>
+                        </button>
+                      </form>
+                    )}
                   </div>
                 )}
               </div>
