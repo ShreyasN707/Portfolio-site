@@ -205,7 +205,7 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
           </div>
         </div>
 
-        {/* Terminal Window Body Shell + Wandering 2D Critters */}
+        {/* Terminal Window Body Shell + Jungle Flora & Critters */}
         <div className="mac-body-shell">
           <TerminalCritters />
           <div className="mac-content-body" ref={contentBodyRef}>
