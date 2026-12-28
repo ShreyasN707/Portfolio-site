@@ -1,188 +1,187 @@
 import { useEffect, useRef, useState } from 'react';
 import { playHoverTick } from '../utils/audio';
 
-function FoxSvg({ sitting }) {
+function OrigamiFoxSvg({ sitting }) {
   return (
-    <svg width="42" height="32" viewBox="0 0 42 32" fill="none" className={`critter-svg ${sitting ? 'is-sitting' : 'is-walking'}`}>
-      {/* Fluffy Tail */}
+    <svg width="42" height="32" viewBox="0 0 42 32" fill="none" className={`critter-svg critter-paper ${sitting ? 'is-sitting' : 'is-walking'}`}>
+      {/* Folded Paper Tail */}
       <g className="critter-tail">
-        <path d="M9 21 C3 20 1 13 6 10 C10 12 12 17 12 21 Z" fill="#EA8000" />
-        <path d="M5 10.5 C3.5 11.5 2.8 13.5 4 15.2 L7.5 12.2 Z" fill="#F5F3EF" />
+        <polygon points="10,20 2,13 6,9 12,17" fill="#EA8000" />
+        <polygon points="10,20 2,13 7,17" fill="#B85D00" />
+        <polygon points="6,9 2,13 4.5,14.5 7.5,11" fill="#F5F3EF" />
       </g>
-      {/* Back Legs */}
-      <rect className="critter-leg leg-a" x="12" y="23" width="3.2" height="7" rx="1.6" fill="#1F2430" />
-      <rect className="critter-leg leg-b" x="17" y="23" width="3.2" height="7" rx="1.6" fill="#C25900" />
-      {/* Body */}
-      <ellipse cx="20" cy="20.5" rx="9.5" ry="5.5" fill="#FB923C" />
-      <ellipse cx="23" cy="22" rx="5.5" ry="3.2" fill="#F5F3EF" />
-      {/* Front Legs */}
-      <rect className="critter-leg leg-b" x="23.5" y="23" width="3.2" height="7" rx="1.6" fill="#1F2430" />
-      <rect className="critter-leg leg-a" x="27" y="23" width="3.2" height="7" rx="1.6" fill="#EA8000" />
-      {/* Head */}
+      {/* Back Geometric Paper Legs */}
+      <polygon className="critter-leg leg-a" points="12,21 15,21 13.5,29 11,29" fill="#272B36" />
+      <polygon className="critter-leg leg-b" points="16.5,21 19,21 18,29 15.8,29" fill="#C46600" />
+      {/* Faceted Body */}
+      <polygon points="10,18 22,15 26,22 12,22" fill="#EA8000" />
+      <polygon points="10,18 22,15 16,22" fill="#F59E0B" opacity="0.35" />
+      <polygon points="18,22 26,18 27,22" fill="#F5F3EF" />
+      {/* Front Geometric Paper Legs */}
+      <polygon className="critter-leg leg-b" points="22.5,21 25,21 24.5,29 22,29" fill="#272B36" />
+      <polygon className="critter-leg leg-a" points="25.5,21 28,21 28.2,29 25.8,29" fill="#C46600" />
+      {/* Faceted Origami Head */}
       <g className="critter-head">
         {/* Ears */}
-        <polygon points="24,10 26.5,2 30.5,9" fill="#EA8000" />
-        <polygon points="25.2,9 26.7,4 29,8.5" fill="#1F2430" />
-        <polygon points="30.5,9.5 34.5,2.5 36,10.5" fill="#FB923C" />
-        <polygon points="31.5,9 34,4.2 35,9.5" fill="#FDA4AF" />
-        {/* Face */}
-        <ellipse cx="30.5" cy="14" rx="7" ry="5.8" fill="#FB923C" />
-        <path d="M26 15.5 Q31 19.5 37.5 15 Q34 19.8 29 19.5 Z" fill="#F5F3EF" />
-        {/* Snout */}
-        <ellipse cx="35.5" cy="15.2" rx="3.2" ry="2.2" fill="#F5F3EF" />
-        <circle cx="38.2" cy="14.6" r="1.3" fill="#08090B" />
-        {/* Eye */}
-        <circle className="critter-eye" cx="32.2" cy="12.6" r="1.25" fill="#08090B" />
-        <circle cx="32.6" cy="12.2" r="0.45" fill="#F5F3EF" />
-        <ellipse cx="29.8" cy="14.8" rx="1.3" ry="0.7" fill="#FDA4AF" opacity="0.65" />
+        <polygon points="24,11 26.5,2.5 30,9.5" fill="#EA8000" />
+        <polygon points="25.2,9.5 26.6,4.5 28.6,9" fill="#272B36" />
+        <polygon points="30.5,10 34,2.5 35.5,11" fill="#F59E0B" />
+        <polygon points="31.5,9.5 33.7,4.5 34.6,10" fill="#F5F3EF" />
+        {/* Head Facets */}
+        <polygon points="23.5,11 30.5,8.5 37.5,13.5 30,17.5" fill="#EA8000" />
+        <polygon points="23.5,11 30.5,8.5 30,17.5" fill="#FFB347" opacity="0.28" />
+        <polygon points="25,15 30,17.5 37.5,13.5 34,18.5" fill="#F5F3EF" />
+        <polygon points="30,17.5 37.5,13.5 34,18.5" fill="#DDD7CD" />
+        {/* Crisp Nose & Eye */}
+        <polygon points="36.2,13 38.2,13.6 36.6,14.8" fill="#08090B" />
+        <polygon className="critter-eye" points="31.5,11.6 33,12 31.8,13" fill="#08090B" />
       </g>
     </svg>
   );
 }
 
-function CatSvg({ sitting }) {
+function OrigamiCatSvg({ sitting }) {
   return (
-    <svg width="38" height="30" viewBox="0 0 38 30" fill="none" className={`critter-svg ${sitting ? 'is-sitting' : 'is-walking'}`}>
-      {/* Tall Curved Tail */}
+    <svg width="38" height="30" viewBox="0 0 38 30" fill="none" className={`critter-svg critter-paper ${sitting ? 'is-sitting' : 'is-walking'}`}>
+      {/* Folded Upright Tail */}
       <g className="critter-tail">
-        <path d="M9 19 C4 18 3 9 8 7 C10 6.5 10.5 8.5 9 9.5 C6.5 11 7 16 11 18 Z" fill="#334155" />
-        <circle cx="8.3" cy="7.9" r="1.6" fill="#F5F3EF" />
+        <polygon points="10,20 4,14 6.5,6.5 9.5,8 7.5,14 11.5,18" fill="#2A2F3D" />
+        <polygon points="6.5,6.5 9.5,8 8.5,10.5 6,9" fill="#F5F3EF" />
       </g>
-      {/* Legs */}
-      <rect className="critter-leg leg-a" x="11.5" y="21.5" width="3" height="6.5" rx="1.5" fill="#F5F3EF" />
-      <rect className="critter-leg leg-b" x="16" y="21.5" width="3" height="6.5" rx="1.5" fill="#475569" />
-      <rect className="critter-leg leg-b" x="21.5" y="21.5" width="3" height="6.5" rx="1.5" fill="#F5F3EF" />
-      <rect className="critter-leg leg-a" x="25" y="21.5" width="3" height="6.5" rx="1.5" fill="#475569" />
-      {/* Body */}
-      <ellipse cx="19" cy="19" rx="8.5" ry="5.2" fill="#334155" />
-      <ellipse cx="22.5" cy="20.5" rx="4.5" ry="3" fill="#F5F3EF" />
-      {/* Collar */}
-      <path d="M23.5 14.5 Q26.5 16 27.5 18.5" stroke="#FB7185" strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx="27.2" cy="19" r="1.3" fill="#FACC15" />
-      {/* Head */}
+      {/* Folded Legs */}
+      <polygon className="critter-leg leg-a" points="11,21 13.5,21 12.8,28 10.5,28" fill="#F5F3EF" />
+      <polygon className="critter-leg leg-b" points="15,21 17.5,21 17,28 14.8,28" fill="#1E222D" />
+      <polygon className="critter-leg leg-b" points="21,21 23.5,21 23.2,28 21,28" fill="#F5F3EF" />
+      <polygon className="critter-leg leg-a" points="24.5,21 27,21 27.2,28 25,28" fill="#1E222D" />
+      {/* Body Facets */}
+      <polygon points="10,19 20,14 27,19 22,22 12,22" fill="#2C3240" />
+      <polygon points="10,19 20,14 16,22" fill="#3D4456" />
+      <polygon points="21.5,15 27,19 23.5,22" fill="#F5F3EF" />
+      {/* Amber Paper Collar Tag */}
+      <polygon points="23.5,14.5 26.5,16.5 24.8,18.2" fill="#EA8000" />
+      {/* Origami Cat Head */}
       <g className="critter-head">
-        <polygon points="22.5,10 24,3.5 27.5,8.5" fill="#334155" />
-        <polygon points="23.6,9 24.4,5.2 26.5,8.2" fill="#FDA4AF" />
-        <polygon points="28,8.5 31.5,3.5 33,10" fill="#334155" />
-        <polygon points="29,8.2 31.1,5.2 32,9" fill="#FDA4AF" />
-        <ellipse cx="28" cy="12.5" rx="6.2" ry="5.2" fill="#334155" />
-        <ellipse cx="29.8" cy="14" rx="4" ry="3.2" fill="#F5F3EF" />
-        {/* Emerald Eyes */}
-        <circle className="critter-eye" cx="26.5" cy="11.8" r="1.25" fill="#34D399" />
-        <circle className="critter-eye" cx="31.2" cy="11.8" r="1.25" fill="#34D399" />
-        <circle cx="26.7" cy="11.5" r="0.5" fill="#08090B" />
-        <circle cx="31.4" cy="11.5" r="0.5" fill="#08090B" />
-        {/* Nose & Whiskers */}
-        <polygon points="28.7,13.4 29.9,13.4 29.3,14.3" fill="#FB7185" />
+        <polygon points="22.5,10 23.5,3 27.5,8.5" fill="#2C3240" />
+        <polygon points="23.5,9 24,5 26.2,8" fill="#EA8000" />
+        <polygon points="28,8.5 31.8,3 33,10" fill="#1E222D" />
+        <polygon points="29.2,8 31.2,5 32,9" fill="#EA8000" />
+        <polygon points="22.2,10 28,8 33.8,10 31.5,16 24.5,16" fill="#2C3240" />
+        <polygon points="28,8 33.8,10 31.5,16 28,13" fill="#3B4254" />
+        <polygon points="25.5,13 31.5,13 29,16.2" fill="#F5F3EF" />
+        {/* Sharp Origami Eyes & Nose */}
+        <polygon className="critter-eye" points="25.8,11.2 27.4,11.5 26.4,12.5" fill="#EA8000" />
+        <polygon className="critter-eye" points="30,11.5 31.6,11.2 31,12.5" fill="#EA8000" />
+        <polygon points="28.3,13.2 29.7,13.2 29,14.2" fill="#EA8000" />
       </g>
     </svg>
   );
 }
 
-function BunnySvg({ sitting }) {
+function OrigamiRabbitSvg({ sitting }) {
   return (
-    <svg width="34" height="32" viewBox="0 0 34 32" fill="none" className={`critter-svg critter-bunny ${sitting ? 'is-sitting' : 'is-walking'}`}>
-      {/* Fluffy Puff Tail */}
-      <circle className="critter-tail" cx="7.5" cy="21" r="3" fill="#F5F3EF" />
-      {/* Hind & Front Paws */}
-      <ellipse className="critter-leg leg-a" cx="13" cy="27.5" rx="3.8" ry="2.1" fill="#C084FC" />
-      <ellipse className="critter-leg leg-b" cx="22.5" cy="27.5" rx="2.6" ry="2.1" fill="#E9D5FF" />
-      {/* Body */}
-      <ellipse cx="16.2" cy="21.5" rx="7.6" ry="5.8" fill="#D8B4FE" />
-      <ellipse cx="18.2" cy="22.5" rx="4.2" ry="3.8" fill="#F5F3EF" />
-      {/* Head + Tall Ears */}
+    <svg width="36" height="32" viewBox="0 0 36 32" fill="none" className={`critter-svg critter-paper critter-bunny ${sitting ? 'is-sitting' : 'is-walking'}`}>
+      {/* Paper Puff Tail */}
+      <polygon className="critter-tail" points="6,20 9.5,18 10,23 6.5,24" fill="#F5F3EF" />
+      <polygon className="critter-tail" points="6,20 10,23 6.5,24" fill="#D4CEC3" />
+      {/* Paper Feet */}
+      <polygon className="critter-leg leg-a" points="11,26 17,26 16,29 10,29" fill="#E3DDD3" />
+      <polygon className="critter-leg leg-b" points="20.5,26 25,26 25,29 20,29" fill="#F5F3EF" />
+      {/* Faceted Rabbit Body */}
+      <polygon points="9,22 15,15 23,18 22,26 11,26" fill="#F5F3EF" />
+      <polygon points="9,22 15,15 17,26 11,26" fill="#E3DDD3" />
+      <polygon points="15,15 23,18 19,24" fill="#FAF8F5" />
+      {/* Origami Ears & Head */}
       <g className="critter-head">
-        <ellipse cx="19" cy="6.8" rx="2.1" ry="6.2" transform="rotate(-10 19 6.8)" fill="#D8B4FE" />
-        <ellipse cx="19.1" cy="7.2" rx="1" ry="4.2" transform="rotate(-10 19.1 7.2)" fill="#FDA4AF" />
-        <ellipse cx="23.5" cy="6.6" rx="2.1" ry="6.2" transform="rotate(8 23.5 6.6)" fill="#C084FC" />
-        <ellipse cx="23.4" cy="7" rx="1" ry="4.2" transform="rotate(8 23.4 7)" fill="#FDA4AF" />
-        <circle cx="22.5" cy="14.5" r="5.5" fill="#D8B4FE" />
-        <circle className="critter-eye" cx="24.5" cy="13.8" r="1.2" fill="#08090B" />
-        <circle cx="24.8" cy="13.4" r="0.45" fill="#F5F3EF" />
-        <circle cx="27.7" cy="15.1" r="1.1" fill="#FB7185" />
-        <ellipse cx="23.2" cy="16" rx="1.4" ry="0.8" fill="#FDA4AF" opacity="0.7" />
+        {/* Back & Front Folded Ears */}
+        <polygon points="17.5,12 15,2 19,4.5 20.5,11" fill="#D4CEC3" />
+        <polygon points="20.5,11.5 22,1.5 25.5,4.5 23.5,12" fill="#F5F3EF" />
+        <polygon points="21.5,10 22.6,4 24.2,5.5 23,10.5" fill="#EA8000" opacity="0.85" />
+        {/* Head */}
+        <polygon points="18,13 24,10.5 29,14.5 25,18.5 19,17" fill="#F5F3EF" />
+        <polygon points="18,13 24,10.5 23,17.5 19,17" fill="#E3DDD3" />
+        <polygon className="critter-eye" points="24.5,13.2 26,13.5 25,14.5" fill="#08090B" />
+        <polygon points="28,14 29.6,14.6 28.2,15.5" fill="#EA8000" />
       </g>
     </svg>
   );
 }
 
-function DucklingSvg({ sitting }) {
+function OrigamiDogSvg({ sitting }) {
   return (
-    <svg width="30" height="28" viewBox="0 0 30 28" fill="none" className={`critter-svg ${sitting ? 'is-sitting' : 'is-walking'}`}>
-      {/* Feet */}
-      <path className="critter-leg leg-a" d="M12 22 L12 25.5 L15 25.5" stroke="#EA8000" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path className="critter-leg leg-b" d="M16.5 22 L16.5 25.5 L19.5 25.5" stroke="#EA8000" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      {/* Tail Feather */}
-      <polygon points="5,16 8,14 9,18" fill="#FACC15" />
-      {/* Round Body */}
-      <ellipse cx="14.2" cy="17.5" rx="7.2" ry="5.5" fill="#FACC15" />
-      {/* Little Wing */}
-      <ellipse className="critter-wing-small" cx="13" cy="17.8" rx="4" ry="2.6" fill="#FDE047" />
-      {/* Head */}
+    <svg width="40" height="30" viewBox="0 0 40 30" fill="none" className={`critter-svg critter-paper ${sitting ? 'is-sitting' : 'is-walking'}`}>
+      {/* Upright Curled Paper Tail */}
+      <polygon className="critter-tail" points="8,18 4,11 8,9 11,16" fill="#F59E0B" />
+      <polygon className="critter-tail" points="4,11 8,9 7.5,12.5" fill="#F5F3EF" />
+      {/* Paper Legs */}
+      <polygon className="critter-leg leg-a" points="10.5,21 13.5,21 12.5,28 10,28" fill="#B85D00" />
+      <polygon className="critter-leg leg-b" points="15,21 17.5,21 17,28 14.8,28" fill="#EA8000" />
+      <polygon className="critter-leg leg-b" points="21.5,21 24,21 23.5,28 21.2,28" fill="#F5F3EF" />
+      <polygon className="critter-leg leg-a" points="25,21 27.5,21 27.8,28 25.5,28" fill="#DDD7CD" />
+      {/* Geometric Body */}
+      <polygon points="9,18 19,14 27,16 25,22 11,22" fill="#F59E0B" />
+      <polygon points="9,18 19,14 15,22 11,22" fill="#EA8000" />
+      <polygon points="20,16 27,16 25,22 21,22" fill="#F5F3EF" />
+      {/* Origami Shiba Head */}
       <g className="critter-head">
-        <circle cx="19" cy="11" r="5" fill="#FACC15" />
-        {/* Tuft */}
-        <path d="M18 6 Q17 3 19.5 5.2" stroke="#FACC15" strokeWidth="2" strokeLinecap="round" />
-        {/* Beak */}
-        <polygon points="23.2,10.5 28,11.6 23.2,13.2" fill="#EA8000" />
-        {/* Eye */}
-        <circle className="critter-eye" cx="20.5" cy="10.2" r="1.15" fill="#08090B" />
-        <circle cx="20.8" cy="9.9" r="0.4" fill="#F5F3EF" />
-        <ellipse cx="18.8" cy="12" rx="1.2" ry="0.7" fill="#FB7185" opacity="0.55" />
+        <polygon points="23.5,11 24.5,4.5 28,9" fill="#EA8000" />
+        <polygon points="29,9.5 32,4.5 33.5,10.5" fill="#F59E0B" />
+        <polygon points="23,11 29,8.5 35.5,13 31,17.5 24,16" fill="#F59E0B" />
+        <polygon points="25.5,14 31,12.5 35.5,13 31,17.5 25,16.5" fill="#F5F3EF" />
+        <polygon points="34.2,12.6 36.2,13.2 34.5,14.2" fill="#08090B" />
+        <polygon className="critter-eye" points="30.2,11.2 31.6,11.6 30.6,12.5" fill="#08090B" />
       </g>
     </svg>
   );
 }
 
-function BluebirdSvg() {
+function OrigamiCraneSvg() {
   return (
-    <svg width="30" height="24" viewBox="0 0 30 24" fill="none" className="critter-svg critter-air">
-      {/* Tail */}
-      <polygon points="2,12 9,10 9,15" fill="#0284C7" />
-      {/* Body */}
-      <ellipse cx="14.5" cy="13" rx="6.8" ry="4.6" fill="#38BDF8" />
-      <ellipse cx="15.8" cy="14.2" rx="4.2" ry="2.8" fill="#E0F2FE" />
-      {/* Flapping Wing */}
-      <path className="critter-wing-flap" d="M10 12 Q14 3 19 10 Q14 14 10 12 Z" fill="#7DD3FC" />
-      {/* Head & Beak */}
-      <circle cx="20.5" cy="10.5" r="4" fill="#38BDF8" />
-      <polygon points="24,9.8 28.2,11 24,12.4" fill="#FFB347" />
-      <circle cx="21.6" cy="9.8" r="1.05" fill="#08090B" />
-      <circle cx="21.9" cy="9.5" r="0.35" fill="#F5F3EF" />
+    <svg width="34" height="24" viewBox="0 0 34 24" fill="none" className="critter-svg critter-paper critter-air">
+      {/* Folded Paper Tail */}
+      <polygon points="2,11 11,13 7,17" fill="#D6D0C6" />
+      {/* Body Diamond */}
+      <polygon points="9,13 17,10 23,13 16,17" fill="#F5F3EF" />
+      <polygon points="9,13 16,17 23,13" fill="#DDD7CD" />
+      {/* Flapping Origami Wing */}
+      <g className="critter-wing-flap">
+        <polygon points="11,12 16,2 21,11" fill="#F5F3EF" />
+        <polygon points="14,11 16,2 21,11" fill="#EA8000" opacity="0.88" />
+      </g>
+      {/* Long Neck & Beak */}
+      <polygon points="21,12 27,6 28.5,8.5 23,14" fill="#F5F3EF" />
+      <polygon points="27,6 32,7.5 28.5,8.5" fill="#EA8000" />
     </svg>
   );
 }
 
-function ButterflySvg() {
+function OrigamiButterflySvg() {
   return (
-    <svg width="26" height="24" viewBox="0 0 26 24" fill="none" className="critter-svg critter-air">
-      {/* Wings */}
+    <svg width="26" height="24" viewBox="0 0 26 24" fill="none" className="critter-svg critter-paper critter-air">
       <g className="butterfly-wings">
-        <ellipse cx="9" cy="9.5" rx="6.2" ry="5" transform="rotate(-24 9 9.5)" fill="#FB7185" />
-        <ellipse cx="17" cy="9.5" rx="6.2" ry="5" transform="rotate(24 17 9.5)" fill="#FB7185" />
-        <ellipse cx="9.5" cy="15.5" rx="4.2" ry="3.5" transform="rotate(20 9.5 15.5)" fill="#FFB347" />
-        <ellipse cx="16.5" cy="15.5" rx="4.2" ry="3.5" transform="rotate(-20 16.5 15.5)" fill="#FFB347" />
-        <circle cx="8" cy="9" r="1.6" fill="#F5F3EF" opacity="0.7" />
-        <circle cx="18" cy="9" r="1.6" fill="#F5F3EF" opacity="0.7" />
+        {/* Sharp Origami Faceted Wings */}
+        <polygon points="13,11 3,4 5,13" fill="#EA8000" />
+        <polygon points="13,11 5,13 9,16" fill="#FFB347" />
+        <polygon points="13,11 23,4 21,13" fill="#EA8000" />
+        <polygon points="13,11 21,13 17,16" fill="#F5F3EF" />
+        <polygon points="13,13 6,14 9,20" fill="#F5F3EF" />
+        <polygon points="13,13 20,14 17,20" fill="#D6D0C6" />
       </g>
-      {/* Body & Antennae */}
-      <rect x="12.1" y="7" width="1.8" height="11" rx="0.9" fill="#08090B" />
-      <path d="M12.6 7 Q10 3.5 8.5 4.2" stroke="#F5F3EF" strokeWidth="1.1" strokeLinecap="round" />
-      <path d="M13.4 7 Q16 3.5 17.5 4.2" stroke="#F5F3EF" strokeWidth="1.1" strokeLinecap="round" />
+      {/* Crisp Fold Center Spine */}
+      <polygon points="12.2,7 13,5.5 13.8,7 13.5,18 12.5,18" fill="#1F2430" />
     </svg>
   );
 }
 
 const INITIAL_GROUND_CRITTERS = [
-  { id: 'fox', kind: 'fox', xPct: 14, dir: 1, speed: 34, label: 'Rusty Fox', say: 'yip! 🦊', state: 'walk', timer: 3.5, bounceOffset: 0 },
-  { id: 'cat', kind: 'cat', xPct: 42, dir: -1, speed: 24, label: 'Mochi Cat', say: 'meow~', state: 'walk', timer: 4.8, bounceOffset: 0 },
-  { id: 'bunny', kind: 'bunny', xPct: 68, dir: 1, speed: 38, label: 'Pebble Bunny', say: 'hop! hop!', state: 'walk', timer: 2.9, bounceOffset: 0 },
-  { id: 'duck', kind: 'duck', xPct: 86, dir: -1, speed: 27, label: 'Sunny Duck', say: 'quack!', state: 'walk', timer: 3.8, bounceOffset: 0 }
+  { id: 'fox', kind: 'fox', xPct: 16, dir: 1, speed: 30, label: 'Paper Fox', say: 'yip!', state: 'walk', timer: 3.6 },
+  { id: 'cat', kind: 'cat', xPct: 43, dir: -1, speed: 22, label: 'Paper Cat', say: 'meow~', state: 'walk', timer: 4.5 },
+  { id: 'rabbit', kind: 'rabbit', xPct: 68, dir: 1, speed: 34, label: 'Paper Rabbit', say: 'hop!', state: 'walk', timer: 3.1 },
+  { id: 'dog', kind: 'dog', xPct: 86, dir: -1, speed: 26, label: 'Paper Shiba', say: 'woof!', state: 'walk', timer: 4.0 }
 ];
 
 const INITIAL_AIR_CRITTERS = [
-  { id: 'bird', kind: 'bird', xPct: 24, yPct: 22, vx: 38, vy: 12, phase: 0.4, label: 'Sky Bluebird', say: 'chirp!' },
-  { id: 'butterfly', kind: 'butterfly', xPct: 76, yPct: 34, vx: -28, vy: 16, phase: 2.1, label: 'Coral Butterfly', say: 'flutter~' }
+  { id: 'crane', kind: 'crane', xPct: 26, yPct: 20, vx: 34, vy: 11, phase: 0.5, label: 'Paper Crane', say: 'flutter~' },
+  { id: 'butterfly', kind: 'butterfly', xPct: 78, yPct: 32, vx: -26, vy: 14, phase: 2.0, label: 'Origami Butterfly', say: '*rustle*' }
 ];
 
 export default function TerminalCritters({ layer = 'all' }) {
@@ -214,7 +213,7 @@ export default function TerminalCritters({ layer = 'all' }) {
           if (next.timer <= 0) {
             if (next.state === 'walk') {
               next.state = 'sit';
-              next.timer = 1.6 + Math.random() * 2.4;
+              next.timer = 1.8 + Math.random() * 2.4;
             } else {
               next.state = 'walk';
               next.timer = 2.8 + Math.random() * 4.2;
@@ -243,13 +242,13 @@ export default function TerminalCritters({ layer = 'all' }) {
         const safeH = Math.max(height, 200);
         airRef.current = airRef.current.map((c) => {
           const next = { ...c };
-          next.phase += dt * 2.2;
-          const driftY = Math.sin(next.phase) * 18;
+          next.phase += dt * 2.1;
+          const driftY = Math.sin(next.phase) * 16;
           next.xPct += (next.vx / safeW) * 100 * dt;
           next.yPct += ((next.vy + driftY) / safeH) * 100 * dt;
 
-          if (next.xPct <= 5) {
-            next.xPct = 5;
+          if (next.xPct <= 6) {
+            next.xPct = 6;
             next.vx = Math.abs(next.vx);
           } else if (next.xPct >= 93) {
             next.xPct = 93;
@@ -259,8 +258,8 @@ export default function TerminalCritters({ layer = 'all' }) {
           if (next.yPct <= 8) {
             next.yPct = 8;
             next.vy = Math.abs(next.vy);
-          } else if (next.yPct >= 76) {
-            next.yPct = 76;
+          } else if (next.yPct >= 72) {
+            next.yPct = 72;
             next.vy = -Math.abs(next.vy);
           }
           return next;
@@ -279,7 +278,6 @@ export default function TerminalCritters({ layer = 'all' }) {
 
   const handleCritterClick = (id, say) => {
     playHoverTick();
-    // Make clicked ground critter turn & dart slightly with a speech bubble
     groundRef.current = groundRef.current.map((c) =>
       c.id === id ? { ...c, state: 'walk', timer: 3.2, dir: -c.dir } : c
     );
@@ -297,17 +295,17 @@ export default function TerminalCritters({ layer = 'all' }) {
     const sitting = critter.state === 'sit';
     switch (critter.kind) {
       case 'fox':
-        return <FoxSvg sitting={sitting} />;
+        return <OrigamiFoxSvg sitting={sitting} />;
       case 'cat':
-        return <CatSvg sitting={sitting} />;
-      case 'bunny':
-        return <BunnySvg sitting={sitting} />;
-      case 'duck':
-        return <DucklingSvg sitting={sitting} />;
-      case 'bird':
-        return <BluebirdSvg />;
+        return <OrigamiCatSvg sitting={sitting} />;
+      case 'rabbit':
+        return <OrigamiRabbitSvg sitting={sitting} />;
+      case 'dog':
+        return <OrigamiDogSvg sitting={sitting} />;
+      case 'crane':
+        return <OrigamiCraneSvg />;
       case 'butterfly':
-        return <ButterflySvg />;
+        return <OrigamiButterflySvg />;
       default:
         return null;
     }
