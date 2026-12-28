@@ -380,7 +380,7 @@ body {
   letter-spacing: -0.035em;
 }
 
-/* Dynamic "I do:" Container - Locked Tightly Below Name with Crisp Orange Accent Line */
+/* Dynamic "I do:" Container - Locked Tightly Below Name */
 .dynamic-role-container {
   display: flex;
   align-items: center;
@@ -388,8 +388,7 @@ body {
   height: auto;
   min-height: 2.3rem;
   margin: 0 0 26px 0;
-  padding: 2px 0 2px 14px;
-  border-left: 3px solid #EA8000;
+  padding: 2px 0;
   width: 100%;
 }
 
