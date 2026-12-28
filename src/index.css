@@ -2404,13 +2404,13 @@ body {
   transform: translate(2px, -2px);
 }
 
-/* Matte Bento Contact Form Card */
+/* Matte Bold Orange Contact Form Card (Pops cleanly against dark jungle canvas) */
 .web-contact-form-card {
-  background: rgba(16, 30, 24, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.085);
+  background: linear-gradient(150deg, #F5921B 0%, #EA8000 58%, #D47000 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 22px;
   padding: 24px 26px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .web-contact-form {
@@ -2432,16 +2432,16 @@ body {
 }
 
 .web-form-label {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: rgba(245, 243, 239, 0.76);
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: rgba(8, 9, 11, 0.9);
   letter-spacing: 0.015em;
 }
 
 .web-form-input {
   width: 100%;
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid transparent;
+  background: rgba(8, 13, 11, 0.88);
+  border: 1px solid rgba(8, 9, 11, 0.2);
   border-radius: 10px;
   padding: 10px 14px;
   font-family: var(--font-cute);
@@ -2452,12 +2452,12 @@ body {
 }
 
 .web-form-input::placeholder {
-  color: rgba(245, 243, 239, 0.36);
+  color: rgba(245, 243, 239, 0.45);
 }
 
 .web-form-input:focus {
-  border-color: rgba(234, 128, 0, 0.6);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: #F5F3EF;
+  background: #08090B;
 }
 
 .web-form-textarea {
@@ -2467,9 +2467,15 @@ body {
 }
 
 .web-form-error {
-  font-size: 0.82rem;
-  color: #FB7185;
-  margin: -4px 0 0 0;
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #FCA5A5;
+  background: rgba(8, 9, 11, 0.85);
+  padding: 4px 10px;
+  border-radius: 8px;
+  margin: -2px 0 0 0;
 }
 
 .web-form-submit-btn {
@@ -2477,8 +2483,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #F5F3EF;
-  color: #08090B;
+  background: #08090B;
+  color: #F5F3EF;
   border: none;
   border-radius: 999px;
   padding: 12px 22px;
@@ -2491,7 +2497,7 @@ body {
 }
 
 .web-form-submit-btn:hover {
-  background: #FFB347;
+  background: #1B1E26;
   transform: translateY(-1px);
 }
 
@@ -2504,21 +2510,22 @@ body {
 }
 
 .web-success-icon {
-  color: #34D399;
+  color: #08090B;
 }
 
 .web-success-title {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 700;
-  color: #F5F3EF;
+  color: #08090B;
   margin: 0;
 }
 
 .web-success-desc {
   font-size: 0.92rem;
   line-height: 1.58;
-  color: rgba(245, 243, 239, 0.66);
+  color: rgba(8, 9, 11, 0.82);
+  font-weight: 500;
   margin: 0;
 }
 
@@ -2532,20 +2539,21 @@ body {
 
 .web-form-reset-btn {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #F5F3EF;
+  border: 1.5px solid rgba(8, 9, 11, 0.35);
+  color: #08090B;
   border-radius: 999px;
   padding: 11px 18px;
   font-family: var(--font-cute);
   font-size: 0.86rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .web-form-reset-btn:hover {
-  border-color: #34D399;
-  color: #F5F3EF;
+  background: rgba(8, 9, 11, 0.1);
+  border-color: #08090B;
+  color: #08090B;
 }
 
 .critter-paper {
