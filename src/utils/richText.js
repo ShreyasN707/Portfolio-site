@@ -1,16 +1,16 @@
 export const PRESET_COLORS = [
-  { name: 'Deep Atlas Navy', color: '#0E1D61' },
-  { name: 'Midnight Navy', color: '#070F33' },
-  { name: 'Luminous Ivory', color: '#FAF7F2' },
-  { name: 'Warm Parchment', color: '#E8E0D2' },
   { name: 'Pure White', color: '#FFFFFF' },
-  { name: 'Royal Gold', color: '#B89A5A' },
-  { name: 'Antique Gold', color: '#70551E' },
-  { name: 'Radiant Gold', color: '#E0BC5C' },
-  { name: 'Emerald Green', color: '#16a34a' },
-  { name: 'Cyber Cyan', color: '#06b6d4' },
-  { name: 'Coral Rose', color: '#fb7185' },
-  { name: 'Purple Lavender', color: '#c084fc' }
+  { name: 'Midnight Black', color: '#090A0F' },
+  { name: 'Vibrant Orange', color: '#FF6B00' },
+  { name: 'Warm Tangerine', color: '#FF8C24' },
+  { name: 'Soft Amber', color: '#FFB36B' },
+  { name: 'Fiery Orange', color: '#EA580C' },
+  { name: 'Burnt Orange', color: '#C2410C' },
+  { name: 'Deep Ember', color: '#9A3412' },
+  { name: 'Emerald Green', color: '#22C55E' },
+  { name: 'Cyber Cyan', color: '#06B6D4' },
+  { name: 'Coral Rose', color: '#FB7185' },
+  { name: 'Cool Slate', color: '#94A3B8' }
 ];
 
 export const FONT_SIZES = [

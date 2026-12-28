@@ -190,8 +190,15 @@ export default function App() {
             <div className="intro-wrapper">
               <div className="intro-content">
                 <div className="intro-text-group">
-                  <h1 className="intro-hi">HI,</h1>
-                  <h2 className="intro-name">I <span className="name-am">am</span> Shreyas</h2>
+                  <div className="intro-eyebrow-row">
+                    <span className="intro-hi">HI<span className="hi-comma">,</span></span>
+                    <span className="intro-accent-line" aria-hidden="true"></span>
+                  </div>
+                  <h1 className="intro-name">
+                    <span className="name-i">I</span>{' '}
+                    <span className="name-am">am</span>{' '}
+                    <span className="name-shreyas">Shreyas</span>
+                  </h1>
 
                   {/* 100% Rock-Solid Stable Cyber Decryptor Slot */}
                   <div className="dynamic-role-container">
