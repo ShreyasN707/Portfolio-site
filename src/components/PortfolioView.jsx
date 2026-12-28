@@ -385,108 +385,138 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
               TAB 4: CONTACT
               ========================================== */}
           {effectiveActiveTab === 'contact' && (
-            <div className="mac-pane fade-in">
-              {!data.hiddenSections?.contactHeader && (
-                <div className="pane-intro">
-                  <h1 className="pane-heading">{data.sectionTitles?.contactHeading || 'Get in Touch'}</h1>
-                  <p
-                    className="pane-subtitle"
-                    dangerouslySetInnerHTML={{
-                      __html: data.sectionTitles?.contactSubtitle || 'Looking for an ML engineer or want to discuss a project? I would love to hear from you.'
-                    }}
-                  />
-                </div>
-              )}
+            <div className="mac-pane fade-in contact-website-pane">
+              <div className="contact-website-layout">
+                {(!data.hiddenSections?.contactHeader || !data.hiddenSections?.contactNote) && (
+                  <div className="contact-left-col">
+                    {!data.hiddenSections?.contactHeader && (
+                      <div className="contact-hero-block">
+                        <div className="contact-availability-pill">
+                          <span className="live-dot"></span>
+                          <span>{data.profile?.availability || 'Available for Engineering Roles'}</span>
+                        </div>
+                        <h1 className="contact-website-heading">
+                          {data.sectionTitles?.contactHeading || 'Get in Touch'}
+                        </h1>
+                        <p
+                          className="contact-website-subtitle"
+                          dangerouslySetInnerHTML={{
+                            __html: data.sectionTitles?.contactSubtitle || 'Looking for an ML engineer or want to discuss a project? I would love to hear from you.'
+                          }}
+                        />
+                      </div>
+                    )}
 
-              {!data.hiddenSections?.contactCards && (
-                <div className="contact-grid-compact">
-                  {/* Email */}
-                  <a
-                    href={`mailto:${data.contact?.email || 'shreyasnaik81@gmail.com'}`}
-                    className="mac-card contact-card-clean"
-                    onMouseEnter={playHoverTick}
-                  >
-                    <div className="cute-icon-box">
-                      <Mail size={18} />
-                    </div>
-                    <div className="contact-details">
-                      <span className="contact-type-label">Email</span>
-                      <span className="contact-main-text">{data.contact?.email || 'shreyasnaik81@gmail.com'}</span>
-                    </div>
-                    <ArrowRight size={15} className="contact-hover-arrow" />
-                  </a>
+                    {!data.hiddenSections?.contactNote && (
+                      <div className="contact-footer-note contact-website-note">
+                        <div className="contact-note-meta">
+                          <span className="status-label-cute">Location:</span>
+                          <span className="contact-location-val">{data.profile?.location || 'Bengaluru, India'}</span>
+                        </div>
+                        <div className="contact-note-body">
+                          <span className="status-label-cute">Note: </span>
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: data.contact?.note || 'Always open to discuss machine learning systems, edge optimization, and interesting engineering projects.'
+                            }}
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
 
-                  {/* Copy Email */}
-                  <div
-                    className="mac-card contact-card-clean copy-action-card"
-                    onClick={copyEmail}
-                    onMouseEnter={playHoverTick}
-                    role="button"
-                    tabIndex={0}
-                    title="Click to copy email address"
-                  >
-                    <div className={`cute-icon-box ${copied ? 'copied-box' : ''}`}>
-                      {copied ? <Check size={18} className="check-mark-icon" /> : <Copy size={18} />}
-                    </div>
-                    <div className="contact-details">
-                      <span className="contact-type-label">Quick Copy</span>
-                      <span className="contact-main-text">{copied ? 'Copied to clipboard!' : 'Click to copy email'}</span>
+                {!data.hiddenSections?.contactCards && (
+                  <div className="contact-right-col">
+                    <div className="contact-channels-stack">
+                      {/* Email */}
+                      <a
+                        href={`mailto:${data.contact?.email || 'shreyasnaik81@gmail.com'}`}
+                        className="mac-card contact-card-clean"
+                        onMouseEnter={playHoverTick}
+                      >
+                        <div className="cute-icon-box contact-icon-lg">
+                          <Mail size={19} />
+                        </div>
+                        <div className="contact-details">
+                          <span className="contact-type-label">Email</span>
+                          <span className="contact-main-text">{data.contact?.email || 'shreyasnaik81@gmail.com'}</span>
+                        </div>
+                        <div className="contact-action-trailing">
+                          <ArrowRight size={16} className="contact-hover-arrow" />
+                        </div>
+                      </a>
+
+                      {/* Copy Email */}
+                      <div
+                        className="mac-card contact-card-clean copy-action-card"
+                        onClick={copyEmail}
+                        onMouseEnter={playHoverTick}
+                        role="button"
+                        tabIndex={0}
+                        title="Click to copy email address"
+                      >
+                        <div className={`cute-icon-box contact-icon-lg ${copied ? 'copied-box' : ''}`}>
+                          {copied ? <Check size={19} className="check-mark-icon" /> : <Copy size={19} />}
+                        </div>
+                        <div className="contact-details">
+                          <span className="contact-type-label">Quick Copy</span>
+                          <span className="contact-main-text">{copied ? 'Copied to clipboard!' : 'Copy email address'}</span>
+                        </div>
+                        <div className="contact-action-trailing">
+                          <span className={`contact-copy-chip ${copied ? 'copied' : ''}`}>
+                            {copied ? 'Copied' : 'Copy'}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* GitHub */}
+                      <a
+                        href={data.contact?.github || "https://github.com/ShreyasN707"}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mac-card contact-card-clean"
+                        onMouseEnter={playHoverTick}
+                      >
+                        <div className="cute-icon-box contact-icon-lg">
+                          <GithubIcon size={19} />
+                        </div>
+                        <div className="contact-details">
+                          <span className="contact-type-label">GitHub</span>
+                          <span className="contact-main-text">
+                            {(data.contact?.github || 'https://github.com/ShreyasN707').replace('https://', '')}
+                          </span>
+                        </div>
+                        <div className="contact-action-trailing">
+                          <ExternalLink size={16} className="contact-hover-arrow" />
+                        </div>
+                      </a>
+
+                      {/* LinkedIn */}
+                      <a
+                        href={data.contact?.linkedin || "https://linkedin.com/in/shreyasnaik"}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mac-card contact-card-clean"
+                        onMouseEnter={playHoverTick}
+                      >
+                        <div className="cute-icon-box contact-icon-lg">
+                          <LinkedinIcon size={19} />
+                        </div>
+                        <div className="contact-details">
+                          <span className="contact-type-label">LinkedIn</span>
+                          <span className="contact-main-text">
+                            {(data.contact?.linkedin || 'https://linkedin.com/in/shreyasnaik').replace('https://', '')}
+                          </span>
+                        </div>
+                        <div className="contact-action-trailing">
+                          <ExternalLink size={16} className="contact-hover-arrow" />
+                        </div>
+                      </a>
                     </div>
                   </div>
-
-                  {/* GitHub */}
-                  <a
-                    href={data.contact?.github || "https://github.com/ShreyasN707"}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mac-card contact-card-clean"
-                    onMouseEnter={playHoverTick}
-                  >
-                    <div className="cute-icon-box">
-                      <GithubIcon size={18} />
-                    </div>
-                    <div className="contact-details">
-                      <span className="contact-type-label">GitHub</span>
-                      <span className="contact-main-text">
-                        {(data.contact?.github || 'https://github.com/ShreyasN707').replace('https://', '')}
-                      </span>
-                    </div>
-                    <ExternalLink size={15} className="contact-hover-arrow" />
-                  </a>
-
-                  {/* LinkedIn */}
-                  <a
-                    href={data.contact?.linkedin || "https://linkedin.com/in/shreyasnaik"}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mac-card contact-card-clean"
-                    onMouseEnter={playHoverTick}
-                  >
-                    <div className="cute-icon-box">
-                      <LinkedinIcon size={18} />
-                    </div>
-                    <div className="contact-details">
-                      <span className="contact-type-label">LinkedIn</span>
-                      <span className="contact-main-text">
-                        {(data.contact?.linkedin || 'https://linkedin.com/in/shreyasnaik').replace('https://', '')}
-                      </span>
-                    </div>
-                    <ExternalLink size={15} className="contact-hover-arrow" />
-                  </a>
-                </div>
-              )}
-
-              {/* Availability Note */}
-              {!data.hiddenSections?.contactNote && (
-                <div className="contact-footer-note">
-                  <span className="status-label-cute">Note: </span>
-                  <span
-                    dangerouslySetInnerHTML={{
-                      __html: data.contact?.note || 'Always open to discuss machine learning systems, edge optimization, and interesting engineering projects.'
-                    }}
-                  />
-                </div>
-              )}
+                )}
+              </div>
             </div>
           )}
 

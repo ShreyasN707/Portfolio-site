@@ -1687,8 +1687,80 @@ body {
 }
 
 /* ==========================================
-   TAB 4: CONTACT
+   TAB 4: CONTACT (Modern Website Layout)
    ========================================== */
+.contact-website-pane {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-website-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.92fr) minmax(360px, 1.18fr);
+  gap: 36px;
+  align-items: center;
+  width: 100%;
+}
+
+.contact-left-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.contact-hero-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.contact-availability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  color: #4ADE80;
+  font-family: var(--font-cute);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.contact-website-heading {
+  font-family: var(--font-cute);
+  font-size: 2.35rem;
+  font-weight: 850;
+  color: #EA8000;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.contact-website-subtitle {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(245, 243, 239, 0.88);
+  font-weight: 450;
+  margin: 0;
+  max-width: 400px;
+}
+
+.contact-right-col {
+  width: 100%;
+}
+
+.contact-channels-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .contact-grid-compact {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1697,37 +1769,80 @@ body {
 }
 
 .contact-card-clean {
-  display: flex;
-  align-items: center;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start;
   gap: 16px;
-  padding: 20px 24px;
+  padding: 16px 20px;
   text-decoration: none;
   color: #F5F3EF;
   cursor: pointer;
+  text-align: left;
+}
+
+.contact-icon-lg {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
 }
 
 .contact-details {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  flex-grow: 1;
+  align-items: flex-start;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .contact-type-label {
   font-family: var(--font-cute);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 800;
   color: #EA8000;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 .contact-main-text {
   font-family: var(--font-cute);
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #F5F3EF;
   text-shadow: none;
+  word-break: break-word;
+}
+
+.contact-action-trailing {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.contact-copy-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 650;
+  color: #EA8000;
+  background: rgba(234, 128, 0, 0.12);
+  border: 1px solid rgba(234, 128, 0, 0.28);
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.contact-card-clean:hover .contact-copy-chip {
+  background: #EA8000;
+  color: #08090B;
+}
+
+.contact-copy-chip.copied {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #F5F3EF;
 }
 
 .contact-hover-arrow {
@@ -1753,12 +1868,31 @@ body {
   background: var(--mac-card-bg);
   border: 1px solid var(--mac-card-border);
   border-left: 3.5px solid #EA8000;
-  padding: 12px 20px;
-  border-radius: 6px;
+  padding: 14px 18px;
+  border-radius: 8px;
   font-size: 0.86rem;
-  color: #F5F3EF;
+  line-height: 1.55;
+  color: rgba(245, 243, 239, 0.88);
   text-shadow: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.contact-website-note {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-note-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.contact-location-val {
+  color: #F5F3EF;
+  font-weight: 600;
 }
 
 /* Window Footer Bar */
@@ -1918,6 +2052,16 @@ body {
 
   .contact-grid-compact {
     grid-template-columns: 1fr;
+  }
+
+  .contact-website-pane {
+    min-height: auto;
+    justify-content: flex-start;
+  }
+
+  .contact-website-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .mac-tab-prompt {
@@ -2157,9 +2301,26 @@ body {
   }
 
   /* Contact Channels */
+  .contact-website-heading {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+  }
+
+  .contact-website-subtitle {
+    font-size: 0.88rem;
+  }
+
+  .contact-left-col {
+    gap: 14px;
+  }
+
   .contact-card-clean {
     padding: 12px 14px;
-    gap: 10px;
+    gap: 12px;
+  }
+
+  .contact-icon-lg {
+    width: 36px;
+    height: 36px;
   }
 
   .contact-footer-note {
