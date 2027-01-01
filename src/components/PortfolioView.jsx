@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import {
   ExternalLink,
   ArrowRight,
@@ -17,7 +17,8 @@ import {
   Edit3,
   FileText,
   Image as ImageIcon,
-  Download
+  Download,
+  X
 } from 'lucide-react';
 import { playHoverTick, playSelectClick } from '../utils/audio';
 import { getPortfolioData } from '../utils/portfolioData';
@@ -51,13 +52,80 @@ const ICON_MAP = {
   Sparkles
 };
 
+const FIXED_PROJECT_DESC_LENGTH = 96;
+
+function stripHtmlTags(html) {
+  if (!html) return '';
+  return String(html)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function truncateProjectText(text, maxLength = FIXED_PROJECT_DESC_LENGTH) {
+  if (text.length <= maxLength) return text;
+  const sliced = text.slice(0, maxLength);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const cutoff = lastSpace > maxLength * 0.6 ? lastSpace : maxLength;
+  return `${sliced.slice(0, cutoff).trim()}...`;
+}
+
+function getProjectGalleryItems(proj) {
+  if (!proj) return [];
+  const items = [];
+  if (Array.isArray(proj.gallery)) {
+    proj.gallery.forEach((entry, idx) => {
+      if (typeof entry === 'string' && entry.trim()) {
+        items.push({ url: entry.trim(), caption: `${proj.title} — View ${idx + 1}` });
+      } else if (entry && typeof entry === 'object' && entry.url) {
+        items.push({ url: entry.url, caption: entry.caption || `${proj.title} — View ${idx + 1}` });
+      }
+    });
+  }
+  if (proj.image && !items.some((item) => item.url === proj.image)) {
+    items.unshift({ url: proj.image, caption: proj.title });
+  }
+  return items;
+}
+
 export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
   const [data] = useState(() => getPortfolioData());
   const [activeTab, setActiveTab] = useState('about');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [formStatus, setFormStatus] = useState('idle');
   const [formError, setFormError] = useState('');
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [projectModalTab, setProjectModalTab] = useState('details');
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const contentBodyRef = useRef(null);
+
+  useEffect(() => {
+    if (!selectedProject) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        playSelectClick();
+        setSelectedProject(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedProject]);
+
+  const openProjectTerminal = (proj) => {
+    playSelectClick();
+    setSelectedProject(proj);
+    setProjectModalTab('details');
+    setActiveGalleryIndex(0);
+  };
+
+  const closeProjectTerminal = () => {
+    playSelectClick();
+    setSelectedProject(null);
+  };
 
   const switchTab = (tabId) => {
     playSelectClick();
@@ -332,6 +400,12 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                     const techList = Array.isArray(proj.tech)
                       ? proj.tech
                       : (proj.tech ? String(proj.tech).split(',').map((t) => t.trim()) : []);
+                    const plainDesc = stripHtmlTags(proj.desc || '');
+                    const isTruncated = plainDesc.length > FIXED_PROJECT_DESC_LENGTH;
+                    const galleryItems = getProjectGalleryItems(proj);
+                    const hasMoreContent = isTruncated || Boolean(proj.details) || (Array.isArray(proj.highlights) && proj.highlights.length > 0) || galleryItems.length > 0;
+                    const previewDesc = isTruncated ? truncateProjectText(plainDesc, FIXED_PROJECT_DESC_LENGTH) : plainDesc;
+
                     return (
                       <div key={proj.id} className="web-project-row">
                         <div className="web-project-main">
@@ -369,16 +443,22 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
                             </div>
                           </div>
 
-                          {proj.image && (
-                            <div className="project-banner-wrap">
-                              <img src={proj.image} alt={proj.title} className="project-banner-img" />
-                            </div>
-                          )}
-
-                          <p
-                            className="web-project-desc"
-                            dangerouslySetInnerHTML={{ __html: proj.desc || '' }}
-                          />
+                          <div className="web-project-desc-row">
+                            <p className="web-project-desc">
+                              {previewDesc}
+                              {hasMoreContent && (
+                                <button
+                                  type="button"
+                                  className="web-proj-readmore"
+                                  onClick={() => openProjectTerminal(proj)}
+                                  onMouseEnter={playHoverTick}
+                                >
+                                  <span>Read more</span>
+                                  <ArrowUpRight size={13} />
+                                </button>
+                              )}
+                            </p>
+                          </div>
 
                           {techList.length > 0 && (
                             <div className="web-project-specs">
@@ -767,6 +847,229 @@ export default function PortfolioView({ onBackToLanding, onNavigateEdit }) {
           </div>
         </div>
       </div>
+
+      {/* ==========================================
+          NEW TERMINAL: PROJECT DETAILS & GALLERY
+          ========================================== */}
+      {selectedProject && (() => {
+        const modalTechList = Array.isArray(selectedProject.tech)
+          ? selectedProject.tech
+          : (selectedProject.tech ? String(selectedProject.tech).split(',').map((t) => t.trim()).filter(Boolean) : []);
+        const modalGallery = getProjectGalleryItems(selectedProject);
+        const safeGalleryIdx = modalGallery.length > 0 ? Math.min(activeGalleryIndex, modalGallery.length - 1) : 0;
+        const activeGalleryItem = modalGallery[safeGalleryIdx] || null;
+        const repoHref = selectedProject.repoLink || selectedProject.link || '';
+
+        return (
+          <div
+            className="project-terminal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedProject.title} terminal`}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) closeProjectTerminal();
+            }}
+          >
+            <div className="mac-window project-detail-terminal">
+              {/* New Terminal Titlebar */}
+              <div className="mac-titlebar project-terminal-titlebar">
+                <div className="mac-traffic-lights">
+                  <span
+                    className="mac-dot red"
+                    onClick={closeProjectTerminal}
+                    title="Close and go back"
+                  ></span>
+                  <span className="mac-dot yellow" title="Minimize"></span>
+                  <span className="mac-dot green" title="Zoom"></span>
+                </div>
+
+                <div className="mac-window-title">
+                  <span className="project-terminal-prompt">~/projects/</span>
+                  <span className="window-title-name-yellow">{selectedProject.title}</span>
+                </div>
+
+                <div className="mac-header-actions">
+                  <button
+                    type="button"
+                    className="project-terminal-close-btn"
+                    onClick={closeProjectTerminal}
+                    onMouseEnter={playHoverTick}
+                    title="Close and go back"
+                    aria-label="Close and go back"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Two Tabs (Details & Gallery) + Repo / Live Link Buttons */}
+              <div className="mac-tabbar project-terminal-tabbar">
+                <div className="tab-pills-wrap">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSelectClick();
+                      setProjectModalTab('details');
+                    }}
+                    onMouseEnter={playHoverTick}
+                    className={`mac-tab-btn ${projectModalTab === 'details' ? 'active' : ''}`}
+                  >
+                    <FileText size={14} />
+                    <span>Details</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSelectClick();
+                      setProjectModalTab('gallery');
+                    }}
+                    onMouseEnter={playHoverTick}
+                    className={`mac-tab-btn ${projectModalTab === 'gallery' ? 'active' : ''}`}
+                  >
+                    <ImageIcon size={14} />
+                    <span>Gallery</span>
+                    {modalGallery.length > 0 && (
+                      <span className="project-tab-count">{modalGallery.length}</span>
+                    )}
+                  </button>
+                </div>
+
+                <div className="project-terminal-actions">
+                  {repoHref && (
+                    <a
+                      href={repoHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="web-proj-link repo"
+                      onMouseEnter={playHoverTick}
+                      title={`Open Repository for ${selectedProject.title}`}
+                    >
+                      <GithubIcon size={14} />
+                      <span>Repo</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                  {selectedProject.liveLink && (
+                    <a
+                      href={selectedProject.liveLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="web-proj-link live"
+                      onMouseEnter={playHoverTick}
+                      title={`Open Live Demo for ${selectedProject.title}`}
+                    >
+                      <ExternalLink size={13} />
+                      <span>Live</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {/* New Terminal Body */}
+              <div className="project-terminal-body">
+                {projectModalTab === 'details' && (
+                  <div className="project-details-pane fade-in">
+                    <div className="project-detail-hero-card">
+                      {selectedProject.tag && (
+                        <span className="web-project-eyebrow">{selectedProject.tag}</span>
+                      )}
+                      <h2 className="project-detail-heading">{selectedProject.title}</h2>
+                      <p
+                        className="project-detail-full-desc"
+                        dangerouslySetInnerHTML={{ __html: selectedProject.desc || '' }}
+                      />
+                    </div>
+
+                    {(selectedProject.details || (Array.isArray(selectedProject.highlights) && selectedProject.highlights.length > 0)) && (
+                      <div className="project-detail-section-card">
+                        <h3 className="project-detail-subheading">Architecture &amp; Highlights</h3>
+                        {selectedProject.details && (
+                          <p
+                            className="project-detail-extended"
+                            dangerouslySetInnerHTML={{ __html: selectedProject.details }}
+                          />
+                        )}
+                        {Array.isArray(selectedProject.highlights) && selectedProject.highlights.length > 0 && (
+                          <ul className="project-detail-highlights">
+                            {selectedProject.highlights.map((point, idx) => (
+                              <li key={idx}>{point}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+
+                    {modalTechList.length > 0 && (
+                      <div className="project-detail-section-card">
+                        <h3 className="project-detail-subheading">Tech Stack</h3>
+                        <div className="web-skill-pills">
+                          {modalTechList.map((tech, idx) => (
+                            <span key={idx} className="web-skill-chip" onMouseEnter={playHoverTick}>
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {projectModalTab === 'gallery' && (
+                  <div className="project-gallery-pane fade-in">
+                    {activeGalleryItem ? (
+                      <>
+                        <div className="project-gallery-stage">
+                          <img
+                            src={activeGalleryItem.url}
+                            alt={activeGalleryItem.caption || selectedProject.title}
+                            className="project-gallery-main-img"
+                          />
+                          {activeGalleryItem.caption && (
+                            <div className="project-gallery-caption">
+                              <ImageIcon size={14} />
+                              <span>{activeGalleryItem.caption}</span>
+                            </div>
+                          )}
+                        </div>
+
+                        {modalGallery.length > 1 && (
+                          <div className="project-gallery-thumbs">
+                            {modalGallery.map((item, idx) => (
+                              <button
+                                key={idx}
+                                type="button"
+                                className={`project-gallery-thumb-btn ${idx === safeGalleryIdx ? 'active' : ''}`}
+                                onClick={() => {
+                                  playSelectClick();
+                                  setActiveGalleryIndex(idx);
+                                }}
+                                onMouseEnter={playHoverTick}
+                              >
+                                <img src={item.url} alt={item.caption || `${selectedProject.title} ${idx + 1}`} />
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <div className="project-gallery-empty">
+                        <div className="project-gallery-empty-icon">
+                          <ImageIcon size={28} />
+                        </div>
+                        <h3 className="project-gallery-empty-title">No Gallery Previews Yet</h3>
+                        <p className="project-gallery-empty-desc">
+                          Screenshots and media for <strong>{selectedProject.title}</strong> will appear here once added. You can inspect the codebase or live build using the links above.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

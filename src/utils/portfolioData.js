@@ -74,28 +74,49 @@ export const DEFAULT_PORTFOLIO_DATA = {
       id: 'dar',
       title: 'Digital Ad Replacement',
       tag: 'Computer Vision',
-      desc: 'Detects billboards in video streams and replaces them with target advertisements in real time using YOLOv8.',
+      desc: 'Detects billboards in live video streams and replaces them with target advertisements in real time using YOLOv8, homography warping, and occlusion-aware compositing.',
+      details: 'Built an end-to-end computer vision pipeline that tracks planar billboard surfaces across moving camera frames, estimates perspective transforms via homography, and blends replacement creatives seamlessly at high frame rates.',
+      highlights: [
+        'Real-time billboard detection and tracking with YOLOv8',
+        'Perspective-correct homography warping for smooth ad placement',
+        'CUDA-accelerated inference pipeline for low-latency video streams'
+      ],
       tech: ['Python', 'YOLOv8', 'OpenCV', 'CUDA'],
       repoLink: 'https://github.com/ShreyasN707',
-      liveLink: ''
+      liveLink: '',
+      gallery: []
     },
     {
       id: 'naakshatra',
       title: 'Naakshatra Edge Intelligence',
       tag: 'Edge AI & IoT',
-      desc: 'A standalone smart device that monitors air quality and predicts toxic gas levels at the edge without needing cloud internet.',
+      desc: 'A standalone smart device that continuously monitors air quality and predicts toxic gas levels directly at the edge without needing cloud internet connectivity.',
+      details: 'Designed for offline-first environmental safety monitoring. Sensor telemetry is sampled locally, preprocessed on-device, and passed through quantized ONNX models to forecast hazardous gas spikes before thresholds are breached.',
+      highlights: [
+        'Offline ONNX Runtime inference in C++ for low-power edge hardware',
+        'Real-time multi-sensor air quality telemetry and anomaly alerts',
+        'Local Node.js telemetry bridge and status dashboard'
+      ],
       tech: ['ONNX Runtime', 'C++', 'Node.js', 'Sensors'],
       repoLink: 'https://github.com/ShreyasN707',
-      liveLink: ''
+      liveLink: '',
+      gallery: []
     },
     {
       id: 'github_analyzer',
       title: 'GitHub Developer Analytics',
       tag: 'Web Analytics',
-      desc: 'Audits developer profiles, tracks commit streaks, and analyzes programming language distribution via GitHub API.',
+      desc: 'Audits developer profiles, tracks commit streaks, and analyzes programming language distribution via the GitHub GraphQL API with fast Redis caching.',
+      details: 'Aggregates repository activity, contribution calendars, and language breakdowns into a responsive analytics view. Uses Redis caching to minimize GraphQL rate-limit overhead and deliver instant repeat lookups.',
+      highlights: [
+        'GitHub GraphQL API integration for profile and commit metrics',
+        'Redis caching layer for fast, rate-limit-friendly queries',
+        'Language distribution breakdown and streak tracking'
+      ],
       tech: ['Node.js', 'Express', 'GraphQL', 'Redis'],
       repoLink: 'https://github.com/ShreyasN707',
-      liveLink: 'https://github.com/ShreyasN707'
+      liveLink: 'https://github.com/ShreyasN707',
+      gallery: []
     }
   ],
   contact: {
@@ -183,5 +204,76 @@ export function resetPortfolioData() {
   } catch (err) {
     console.error('Failed to reset portfolio data:', err);
     return DEFAULT_PORTFOLIO_DATA;
+  }
+}
+
+const ADMIN_PASSWORD_KEY = 'shreyas_admin_password_v1';
+const ADMIN_SESSION_KEY = 'shreyas_admin_unlocked_v1';
+const DEFAULT_ADMIN_PASSWORD = (import.meta.env.VITE_ADMIN_PASSWORD || '').trim() || 'admin123';
+
+async function hashPassword(password) {
+  const input = `shreyas_portfolio:${password}`;
+  if (typeof crypto !== 'undefined' && crypto.subtle) {
+    const encoded = new TextEncoder().encode(input);
+    const buffer = await crypto.subtle.digest('SHA-256', encoded);
+    return Array.from(new Uint8Array(buffer))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+  return btoa(unescape(encodeURIComponent(input)));
+}
+
+export function hasCustomAdminPassword() {
+  try {
+    return Boolean(localStorage.getItem(ADMIN_PASSWORD_KEY));
+  } catch {
+    return false;
+  }
+}
+
+export async function verifyAdminPassword(candidate) {
+  if (!candidate) return false;
+  try {
+    const storedHash = localStorage.getItem(ADMIN_PASSWORD_KEY);
+    const candidateHash = await hashPassword(candidate);
+    if (!storedHash) {
+      const defaultHash = await hashPassword(DEFAULT_ADMIN_PASSWORD);
+      return candidateHash === defaultHash;
+    }
+    return candidateHash === storedHash;
+  } catch {
+    return false;
+  }
+}
+
+export async function updateAdminPassword(newPassword) {
+  const trimmed = String(newPassword || '');
+  if (trimmed.length < 4) return false;
+  try {
+    const nextHash = await hashPassword(trimmed);
+    localStorage.setItem(ADMIN_PASSWORD_KEY, nextHash);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function isAdminSessionUnlocked() {
+  try {
+    return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function setAdminSessionUnlocked(unlocked) {
+  try {
+    if (unlocked) {
+      sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+    } else {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    }
+  } catch {
+    // ignore storage errors
   }
 }

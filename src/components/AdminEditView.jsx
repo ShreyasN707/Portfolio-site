@@ -24,13 +24,20 @@ import {
   Upload,
   Image as ImageIcon,
   FileText,
-  X
+  X,
+  Lock,
+  EyeOff,
+  KeyRound
 } from 'lucide-react';
 import {
   getPortfolioData,
   savePortfolioData,
   resetPortfolioData,
-  DEFAULT_TAB_ORDER
+  DEFAULT_TAB_ORDER,
+  verifyAdminPassword,
+  updateAdminPassword,
+  isAdminSessionUnlocked,
+  setAdminSessionUnlocked
 } from '../utils/portfolioData';
 import { playHoverTick, playSelectClick, playAccessGranted } from '../utils/audio';
 import RichTextFloatingBar from './RichTextFloatingBar';
@@ -66,11 +73,25 @@ const ICON_MAP = {
 };
 
 export default function AdminEditView({ onNavigateHome }) {
+  const [isUnlocked, setIsUnlocked] = useState(() => isAdminSessionUnlocked());
+  const [authPassword, setAuthPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [showAuthPassword, setShowAuthPassword] = useState(false);
+  const [isVerifyingAuth, setIsVerifyingAuth] = useState(false);
+
   const [data, setData] = useState(() => getPortfolioData());
   const [activeTab, setActiveTab] = useState('about');
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [publishMessage, setPublishMessage] = useState('');
   const contentBodyRef = useRef(null);
+
+  const [passwordForm, setPasswordForm] = useState({
+    current: '',
+    next: '',
+    confirm: ''
+  });
+  const [passwordError, setPasswordError] = useState('');
+  const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
 
   // Quick Inline Add State for Skill Cards
   const [quickSkillInputGroup, setQuickSkillInputGroup] = useState(null); // groupId
@@ -478,11 +499,15 @@ export default function AdminEditView({ onNavigateHome }) {
     setFormFields({
       id: proj.id,
       title: proj.title || '',
+      tag: proj.tag || '',
       techInput: Array.isArray(proj.tech) ? proj.tech.join(', ') : (proj.tech || ''),
       repoLink: proj.repoLink || proj.link || '',
       liveLink: proj.liveLink || '',
       image: proj.image || '',
       desc: proj.desc || '',
+      details: proj.details || '',
+      highlights: Array.isArray(proj.highlights) ? proj.highlights : [],
+      gallery: Array.isArray(proj.gallery) ? proj.gallery : [],
       focusLive
     });
     setModalType('project');
@@ -497,11 +522,15 @@ export default function AdminEditView({ onNavigateHome }) {
     const newProj = {
       id: formFields.id || `proj-${Date.now()}`,
       title: (formFields.title || '').trim() || 'Project Title',
+      tag: (formFields.tag || '').trim() || undefined,
       tech: parsedTech,
       repoLink: (formFields.repoLink || '').trim() || 'https://github.com/ShreyasN707',
       liveLink: (formFields.liveLink || '').trim() || null,
       image: (formFields.image || '').trim() || null,
-      desc: (formFields.desc || '').trim()
+      desc: (formFields.desc || '').trim(),
+      details: formFields.details || undefined,
+      highlights: Array.isArray(formFields.highlights) ? formFields.highlights : undefined,
+      gallery: Array.isArray(formFields.gallery) ? formFields.gallery : undefined
     };
 
     if (isNewItem) {
@@ -924,6 +953,183 @@ export default function AdminEditView({ onNavigateHome }) {
   const prevTab = currentTabIdx > 0 ? allTabs[currentTabIdx - 1] : null;
   const nextTab = currentTabIdx < allTabs.length - 1 ? allTabs[currentTabIdx + 1] : null;
 
+  const handleUnlockSubmit = async (e) => {
+    e.preventDefault();
+    if (!authPassword.trim()) {
+      setAuthError('Please enter the admin password.');
+      return;
+    }
+    setIsVerifyingAuth(true);
+    const valid = await verifyAdminPassword(authPassword);
+    setIsVerifyingAuth(false);
+
+    if (!valid) {
+      setAuthError('Incorrect password. Please try again.');
+      return;
+    }
+
+    playAccessGranted();
+    setAdminSessionUnlocked(true);
+    setAuthError('');
+    setAuthPassword('');
+    setIsUnlocked(true);
+  };
+
+  const handleLockAdmin = () => {
+    playSelectClick();
+    setAdminSessionUnlocked(false);
+    setIsUnlocked(false);
+    setModalType(null);
+  };
+
+  const openChangePasswordModal = () => {
+    playSelectClick();
+    setPasswordForm({ current: '', next: '', confirm: '' });
+    setPasswordError('');
+    setModalType('password');
+  };
+
+  const handleSaveNewPassword = async (e) => {
+    e.preventDefault();
+    const { current, next, confirm } = passwordForm;
+
+    if (!current || !next || !confirm) {
+      setPasswordError('Please fill in all password fields.');
+      return;
+    }
+    if (next.length < 4) {
+      setPasswordError('New password must be at least 4 characters.');
+      return;
+    }
+    if (next !== confirm) {
+      setPasswordError('New password and confirmation do not match.');
+      return;
+    }
+
+    setIsUpdatingPassword(true);
+    const currentOk = await verifyAdminPassword(current);
+    if (!currentOk) {
+      setIsUpdatingPassword(false);
+      setPasswordError('Current password is incorrect.');
+      return;
+    }
+
+    const updated = await updateAdminPassword(next);
+    setIsUpdatingPassword(false);
+
+    if (!updated) {
+      setPasswordError('Could not save the new password. Please try again.');
+      return;
+    }
+
+    playAccessGranted();
+    setModalType(null);
+    setPasswordForm({ current: '', next: '', confirm: '' });
+    setPublishMessage('Admin password updated!');
+    setTimeout(() => setPublishMessage(''), 3000);
+  };
+
+  if (!isUnlocked) {
+    return (
+      <div className="mac-terminal-page">
+        <div className="mac-window admin-auth-terminal">
+          <div className="mac-titlebar admin-titlebar-layout">
+            <div className="admin-titlebar-left">
+              <div className="mac-traffic-lights">
+                <span
+                  className="mac-dot red"
+                  onClick={() => {
+                    playSelectClick();
+                    onNavigateHome();
+                  }}
+                  title="Return to Live Site"
+                ></span>
+                <span className="mac-dot yellow" title="Locked"></span>
+                <span className="mac-dot green" title="Protected"></span>
+              </div>
+              <div className="admin-branding-group">
+                <Lock size={14} className="admin-lock-title-icon" />
+                <span className="window-title-name-yellow">Admin Edit Access</span>
+              </div>
+            </div>
+
+            <div className="admin-titlebar-actions">
+              <button
+                type="button"
+                className="mac-action-btn admin-live-btn"
+                onClick={() => {
+                  playSelectClick();
+                  onNavigateHome();
+                }}
+                onMouseEnter={playHoverTick}
+              >
+                <ArrowLeft size={14} />
+                <span>Back to Site</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="admin-auth-body">
+            <form className="admin-auth-card" onSubmit={handleUnlockSubmit}>
+              <div className="admin-auth-icon-wrap">
+                <Lock size={24} />
+              </div>
+              <h1 className="admin-auth-title">Enter Admin Password</h1>
+              <p className="admin-auth-subtitle">
+                Editing portfolio content is restricted. Authenticate to open Admin Mode.
+              </p>
+
+              <div className="admin-auth-input-wrap">
+                <input
+                  type={showAuthPassword ? 'text' : 'password'}
+                  className="modal-input admin-auth-input"
+                  placeholder="Enter admin password..."
+                  value={authPassword}
+                  autoFocus
+                  onChange={(e) => {
+                    setAuthPassword(e.target.value);
+                    if (authError) setAuthError('');
+                  }}
+                />
+                <button
+                  type="button"
+                  className="admin-auth-eye-btn"
+                  onClick={() => setShowAuthPassword((prev) => !prev)}
+                  aria-label={showAuthPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showAuthPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+
+              {authError && <p className="admin-auth-error">{authError}</p>}
+
+              <div className="admin-auth-actions">
+                <button
+                  type="button"
+                  className="modal-btn secondary"
+                  onClick={() => {
+                    playSelectClick();
+                    onNavigateHome();
+                  }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="modal-btn primary"
+                  disabled={isVerifyingAuth}
+                >
+                  <KeyRound size={15} />
+                  <span>{isVerifyingAuth ? 'Verifying...' : 'Unlock Editor'}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="mac-terminal-page">
       {/* Floating Google Docs Toolbar on Mouse Selection */}
@@ -969,6 +1175,26 @@ export default function AdminEditView({ onNavigateHome }) {
 
           {/* Quick Header Actions (Never Overlaps) */}
           <div className="admin-titlebar-actions">
+            <button
+              className="mac-action-btn admin-password-btn"
+              onClick={openChangePasswordModal}
+              onMouseEnter={playHoverTick}
+              title="Change admin edit password"
+            >
+              <KeyRound size={13} />
+              <span>Password</span>
+            </button>
+
+            <button
+              className="mac-action-btn admin-lock-btn"
+              onClick={handleLockAdmin}
+              onMouseEnter={playHoverTick}
+              title="Lock Admin Mode"
+            >
+              <Lock size={13} />
+              <span>Lock</span>
+            </button>
+
             <button
               className="mac-action-btn admin-reset-btn"
               onClick={handleReset}
@@ -3007,6 +3233,71 @@ export default function AdminEditView({ onNavigateHome }) {
                 {isNewItem ? 'Add to Tab' : 'Save Item'}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ==========================================
+          MODAL: CHANGE ADMIN PASSWORD
+          ========================================== */}
+      {modalType === 'password' && (
+        <div className="modal-overlay" onClick={() => setModalType(null)}>
+          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <span className="modal-title">Change Admin Password</span>
+              <button className="modal-close" onClick={() => setModalType(null)}>✕</button>
+            </div>
+            <form onSubmit={handleSaveNewPassword}>
+              <div className="modal-body">
+                <label className="modal-field-label">Current Password</label>
+                <input
+                  type="password"
+                  className="modal-input"
+                  placeholder="Enter current password"
+                  value={passwordForm.current}
+                  autoFocus
+                  onChange={(e) => {
+                    setPasswordForm((prev) => ({ ...prev, current: e.target.value }));
+                    if (passwordError) setPasswordError('');
+                  }}
+                />
+
+                <label className="modal-field-label">New Password (min 4 characters)</label>
+                <input
+                  type="password"
+                  className="modal-input"
+                  placeholder="Enter new password"
+                  value={passwordForm.next}
+                  onChange={(e) => {
+                    setPasswordForm((prev) => ({ ...prev, next: e.target.value }));
+                    if (passwordError) setPasswordError('');
+                  }}
+                />
+
+                <label className="modal-field-label">Confirm New Password</label>
+                <input
+                  type="password"
+                  className="modal-input"
+                  placeholder="Re-enter new password"
+                  value={passwordForm.confirm}
+                  onChange={(e) => {
+                    setPasswordForm((prev) => ({ ...prev, confirm: e.target.value }));
+                    if (passwordError) setPasswordError('');
+                  }}
+                />
+
+                {passwordError && <p className="admin-auth-error">{passwordError}</p>}
+              </div>
+
+              <div className="modal-footer">
+                <button type="button" className="modal-btn secondary" onClick={() => setModalType(null)}>
+                  Cancel
+                </button>
+                <button type="submit" className="modal-btn primary" disabled={isUpdatingPassword}>
+                  {isUpdatingPassword ? 'Updating...' : 'Update Password'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
