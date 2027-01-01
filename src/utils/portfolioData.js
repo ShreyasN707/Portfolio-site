@@ -209,7 +209,7 @@ export function resetPortfolioData() {
 
 const ADMIN_PASSWORD_KEY = 'shreyas_admin_password_v1';
 const ADMIN_SESSION_KEY = 'shreyas_admin_unlocked_v1';
-const DEFAULT_ADMIN_PASSWORD = (import.meta.env.VITE_ADMIN_PASSWORD || '').trim() || 'admin123';
+const DEFAULT_ADMIN_PASSWORD = (import.meta.env.editor_pass || import.meta.env.VITE_ADMIN_PASSWORD || '').trim() || 'admin123';
 
 async function hashPassword(password) {
   const input = `shreyas_portfolio:${password}`;
